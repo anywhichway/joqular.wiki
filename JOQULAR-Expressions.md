@@ -11,33 +11,45 @@ Most patterns can be serialized. Those that can't are ones that you pass functio
 Here are some examples:
 
 ````
-{name: 'Joe'} // everyone named Joe
+// everyone named Joe
+{name: 'Joe'} 
 
-{name: {eq: 'Joe'}} // everyone named Joe
+// everyone named Joe
+{name: {eq: 'Joe'}} 
 
-{age: {gte: 18}, gender: 'female'}} // all adult women
+// all adult women
+{age: {gte: 18}, gender: 'female'}} 
 
-{age: {gte: 18}, gender: 'female', 
-                 address: {zipcode: {in: [98110,98101]}}}} // adult women Bainbridge Island and downtown Seattle
+// adult women Bainbridge Island and downtown Seattle
+{age: {gte: 18}, gender: 'female', address: {zipcode: {in: [98110,98101]}}}} 
 
-{father: {father: {name: {'/': 'name'}}}} // all grandsons named the same as their grandfather
+// all grandsons named the same as their grandfather
+{father: {father: {name: {'/': 'name'}}}} 
 
-{partner1: {gender: {'..partner2': 'gender'}}} // all partners who are partnered with the same gender
+// all partners who are partnered with the same gender
+{partner1: {gender: {'..partner2': 'gender'}}}
 
-{partner1: {gender: {neq: {'..partner2': 'gender'}}}} // all partners who are not partnered with the same gender
+// all partners who are not partnered with the same gender
+{partner1: {gender: {neq: {'..partner2': 'gender'}}}} 
 
-{name: 'Joe', {children: {some: function(child) { return child.isSick; }}}} // Joe's children, if any are sick
+// Joe's children, if any are sick
+{name: 'Joe', {children: {some: function(child) { return child.isSick; }}}} 
 
-{name: 'Joe', {children: {every: function(child) { return child.isSick; }}}} // Joe's children, if all are sick
+// Joe's children, if all are sick
+{name: 'Joe', {children: {every: function(child) { return child.isSick; }}}} 
 
-{gender: 'female', {forall: function(object) { return object.name==='Jo'; }}} // [], unless all females are Jo
+// [], unless all females are Jo
+{gender: 'female', {forall: function(object) { return object.name==='Jo'; }}} 
 
-{gender: 'female', {exists: function(object) { return object.name==='Jo'; }}} // all females if any are Jo
+// all females if any are Jo
+{gender: 'female', {exists: function(object) { return object.name==='Jo'; }}} 
 
-{name: {soundex: 'Joe'}} // anyone named Joe or Jo
+// anyone named Joe or Jo
+{name: {soundex: 'Joe'}} 
 
-function authorized() { return this.voluteer }.predicate=true;
-{age: {lt: 21}, {$: authorized}}} // anyone who is under 21 and a voluteer 
+// anyone who is under 21 and a authroized, i.e. a volunteer 
+function authorized() { return this.volunteer }.predicate=true;
+{age: {lt: 21}, {$: authorized}}} 
 
 ````
 
