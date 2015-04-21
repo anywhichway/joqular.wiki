@@ -64,7 +64,7 @@ The basic code from which JOQULAR is derived is at the core of a multi-database 
 The intent is to keep the library modular, light weight and approachable. Hence:
 
 1. Standard Javascript syntax and semantics are leveraged and a specialized parser is not required. All expressions are represented as JSON with a few additional reserved words for keys, e.g. `gt`, `gte`, etc.
-2. Memory and storage are cheap, time is not. Index everything (save development time and user time) ... so long as it does not slow down queries.
+2. Memory and storage are cheap, time is not. Index everything (save development time and user time) ... so long as it does not slow down inserts and queries.
 2. The libraries have no external dependencies.
 3. Extending JOQULAR does not require knowledge of or access to the source code.
 
