@@ -14,17 +14,19 @@ The JOQULAR library can optionally write objects and indexes to IndexedDB for pe
 
 PouchDB provides a complete analogue to CouchDB in the browser, or on the server using node.js. In the browser, it leverages IndexedDB heavily or WebSQL if IndexedDB is not supported. In node.js is leverages LevelUP. PouchDB can also serve as a direct proxy to CouchDB to provide isomorphic client/server code with a well known, stable and understood backend, i.e. CouchDB.
 
-PouchDB adds replication, triggers, versioning to what IndexedDB offers. We also find the Promise based code somewhat more approachable than IndexedDBs requests and event handlers. That being said, Google has a [Promise based Closure library for IndexedDB](http://docs.closure-library.googlecode.com/git/namespace_goog_db.html) as does Arron Powell with [db.js](http://aaronpowell.github.io/db.js/index.html).
+Beyond IndexedDB capabilities, PouchDB adds replication, triggers, versioning, and the operators `<`, `<=`, `>=`, `>` plus others. We also find the Promise based code somewhat more approachable than IndexedDBs requests and event handlers. That being said, Google has a [Promise based Closure library for IndexedDB](http://docs.closure-library.googlecode.com/git/namespace_goog_db.html) as does Arron Powell with [db.js](http://aaronpowell.github.io/db.js/index.html).
+
+Although it lacks many of the database capabilities, JOQULAR has far more operators/predicates than PouchDB.
 
 Like IndexedDB, queries are heavy on code and there is no built-in concept of classes. And, although we have not tested it, but we are suspicious PouchDB will not run queries as quickly as JOQULAR. This being said, we do think PouchDB is way cool and way great if you are a CouchDB user!
 
 # Forerunner
 
-[Forerunner](http://www.forerunnerdb.com/) is to MongoDB as PouchDB is to CouchDB. If you are a MongoDB user looking for close to isomorphic code, this is for you. Like PouchDB, Forerunner provides drivers for IndexedDB and WebSQL and is more approachable than IndexedDB. Also like PouchDB and IndexedDB index specification is manual, there is no built-in concept of classes, and things can easily get code heavy. This being said, we do think Forerunner is way cool and way great if you are a CouchDB user!
+[Forerunner](http://www.forerunnerdb.com/) is to MongoDB as PouchDB is to CouchDB. If you are a MongoDB user looking for close to isomorphic code, this is for you. Like PouchDB, Forerunner provides drivers for IndexedDB and WebSQL and is more approachable than IndexedDB. Also like PouchDB and IndexedDB, index specification is manual, there is no built-in concept of classes, things can easily get code heavy and the operator/predicate set is somewhat limited (although far more than IndexedDB). This being said, we do think Forerunner is way cool and way great if you are a MongoDB user!
 
 # TaffyDB
 
-TaffyDB is similar to JOQULAR in its approach to matching patterns for database queries. If you are looking for a quick solution where persistence is not required and want something more approachable than PouchDB, Forerunner or IndexedDB, [take a look](http://www.taffydb.com/). You loose transactions with TaffyDB, but you get joins ... something that is missing in most NoSQL databases. Like JOQULAR, TaffyDB it is trivial to add query predicates. However, for all its elegance, under the covers TaffyDB is implemented as a bunch of filters on arrays. There are no indexes, so scalability to large volumes of data may be an issue. Finally, TaffyDB development stalled about two years ago.
+TaffyDB is similar to JOQULAR in its approach to matching patterns for database queries. If you are looking for a quick solution where persistence is not required and want something more approachable than PouchDB, Forerunner or IndexedDB, [take a look](http://www.taffydb.com/). You loose transactions with TaffyDB, but you get joins ... something that is missing or convoluted in most NoSQL databases. Like JOQULAR, with TaffyDB it is trivial to add query predicates. However, for all its elegance, under the covers TaffyDB is implemented as a bunch of filters on arrays. There are no indexes, so scalability to large volumes of data may be an issue. Finally, TaffyDB development stalled about two years ago.
 
 # Comparison Table
 
