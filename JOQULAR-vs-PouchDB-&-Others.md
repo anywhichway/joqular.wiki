@@ -22,7 +22,7 @@ Like IndexedDB, queries are heavy on code and there is no built-in concept of cl
 
 # Forerunner
 
-[Forerunner](http://www.forerunnerdb.com/) is to MongoDB as PouchDB is to CouchDB. If you are a MongoDB user looking for close to isomorphic code, this is for you. Like PouchDB, Forerunner provides drivers for IndexedDB and WebSQL and is more approachable than IndexedDB. Also like PouchDB and IndexedDB, index specification is manual, there is no built-in concept of classes, things can easily get code heavy and the operator/predicate set is somewhat limited (although far more than IndexedDB). This being said, we do think Forerunner is way cool and way great if you are a MongoDB user!
+[Forerunner](http://www.forerunnerdb.com/) is to MongoDB as PouchDB is to CouchDB. If you are a MongoDB user looking for close to isomorphic code, this is for you. Like PouchDB, Forerunner provides drivers for IndexedDB and WebSQL and is more approachable than IndexedDB. Additionally, Forerunner adds some useful UI data-binding utilities. Also like PouchDB and IndexedDB, index specification is manual, there is no built-in concept of classes, things can easily get code heavy and the operator/predicate set is somewhat limited (although far more than IndexedDB). This being said, we do think Forerunner is way cool and way great if you are a MongoDB user!
 
 # TaffyDB
 
