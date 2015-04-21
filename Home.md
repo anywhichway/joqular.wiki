@@ -9,6 +9,17 @@ JOQULAR (JavaScript Object Query Language Representation)
 5) Data and indexes represent the live state of your JavaScript objects
 6) Optional persistence
 
+## Documentation Approach
+
+The following sections of documentation are provided:
+
+1. An Introduction, History, Design Philosophy, License on this page.
+2. An overview of JOQULAR expressions
+3. How develop using joqularMatch, joqularFind, and their supporting functions like createIndex and joqularIndex.
+4. [Benchmarks](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks)
+5. A description of the in-memory database internals
+6. Comparisons to other client side JavaScript databases, although JOQULAR can also be used on the server in node.js.
+
 # Introduction
 
 The standard JOQULAR release provides:
@@ -55,16 +66,6 @@ The intent is to keep the library modular, light weight and approachable. Hence:
 1. Standard Javascript syntax and semantics are leveraged and a specialized parser is not required. All expressions are represented as JSON with a few additional reserved words for keys, e.g. `gt`, `gte`, etc.
 2. The libraries have no external dependencies.
 3. Extending JOQULAR does not require knowledge of or access to the source code.
-
-## Documentation Approach
-
-The following sections of documentation are provided:
-
-1. An overview of JOQULAR expressions
-2. How to use joqularMatch, joqularFind, and their supporting functions like createIndex and joqularIndex.
-3. Benchmarks
-4. A description of the in-memory database internals
-5. Comparisons to other client side JavaScript databases, although JOQULAR can also be used on the server in node.js.
 
 ## License
 
