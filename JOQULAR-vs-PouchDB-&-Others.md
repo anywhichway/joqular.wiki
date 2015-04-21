@@ -2,7 +2,7 @@
 
 JOQULAR is first and foremost a language for expressing queries. That being said, since the libraries associated with the reference implementation provides database like services, it is worth comparing it to more complete JavaScript databases.
 
-We start this comparison with some general commentary about each of the alternatives and end with a side-by side table.
+We start this comparison with some general commentary about each of the alternatives and end with a side-by side table. These include: IndexedDB, PouchDB, Forerunner, TaffyDB.
 
 # IndexedDB
 
@@ -17,6 +17,10 @@ PouchDB provides a complete analogue to CouchDB in the browser, or on the server
 PouchDB adds replication, triggers, versioning to what IndexedDB offers. We also find the Promise based code somewhat more approachable than IndexedDBs requests and event handlers. That being said, Google has a [Promise based Closure library for IndexedDB](http://docs.closure-library.googlecode.com/git/namespace_goog_db.html) as does Arron Powell with [db.js](http://aaronpowell.github.io/db.js/index.html).
 
 Like IndexedDB, queries are heavy on code and there is no built-in concept of classes. And, although we have not tested it, but we are suspicious PouchDB will not run queries as quickly as JOQULAR. This being said, we do think PouchDB is way cool and way great!
+
+# Forerunner
+
+http://www.forerunnerdb.com/
 
 # TaffyDB
 
