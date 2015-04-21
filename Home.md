@@ -5,4 +5,4 @@
 
 ## Design Philosophy
 
-# Basic Use
+## Documentation Approach
