@@ -13,7 +13,7 @@ JOQULAR (JavaScript Object Query Language Representation)
 
 The following sections of documentation are provided:
 
-1. An Introduction, History, Design Philosophy, and License on this page.
+1. An Introduction, History, Design Philosophy, Compatibility and License on this page.
 2. An overview of [JOQULAR expressions](https://github.com/anywhichway/joqular/wiki/JOQULAR-Expressions)
 3. [How develop](https://github.com/anywhichway/joqular/wiki/Developing-With-JOQULAR) using joqularMatch, joqularFind, and their supporting functions like createIndex and joqularIndex.
 4. [Benchmarks](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks).
@@ -64,8 +64,14 @@ The basic code from which JOQULAR is derived was at the core of a multi-database
 The intent is to keep the library modular, light weight and approachable. Hence:
 
 1. Standard Javascript syntax and semantics are leveraged and a specialized parser is not required. All expressions are represented as JSON with a few additional reserved words for keys, e.g. `gt`, `gte`, etc.
+2. Memory and storage are cheap time is not. Index everything ... so long as it does not slow down queries.
 2. The libraries have no external dependencies.
 3. Extending JOQULAR does not require knowledge of or access to the source code.
+
+# Compatibility
+
+Chrome v and greater
+
 
 ## License
 
