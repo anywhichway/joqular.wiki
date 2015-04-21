@@ -59,7 +59,9 @@ function authorized() { return this.volunteer }.predicate=true;
 |---------|---------------|---------------|
 | .       | x             |   Matches objects when the value from the key in the current object provided as a value for `.` matches the current value.|
 | ..      | x             |  Matches objects when the value from the key in the parent object provided as a value for `..` matches the current value. |
+| ..<childkey>      | x             |  Matches objects when the value from the key in the parent objects child provided as a value for `..` matches the current value. |
 | /       | x             |  Matches objects when the value from the key in the root object provided as a value for `/` matches the current value. |
+| /<childkey>       | x             |  Matches objects when the value from the key in the root objects child provided as a value for `/` matches the current value. |
 | $       | x             |  Matches objects when the function provided as as the key is invoked with the object at the `this` reference returns true. |
 | @       | Reserved      |  Reserved for future implementation of temporal logic. |
 | #       | Reserved      |  Reserved for future implementation of version logic. |
