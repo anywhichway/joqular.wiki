@@ -24,7 +24,7 @@ Like IndexedDB, queries are heavy on code and there is no built-in concept of cl
 
 # TaffyDB
 
-TaffyDB is similar to JOQULAR in its approach to matching patterns for database queries. If you are looking for a quick solution where persistence is not required and want something more approachable than PouchDB or IndexedDB, [take a look](http://www.taffydb.com/). You loose transactions with TaffyDB, but you get joins ... something that is missing in most NoSQL databases. Like JOQULAR, TaffyDB it is trivial to add query predicates. However, for all its elegance, under the covers TaffyDB is implemented as a bunch of filters on arrays. There are no indexes, so scalability to large volumes of data may be an issue. Finally, TaffyDB development stalled about two years ago.
+TaffyDB is similar to JOQULAR in its approach to matching patterns for database queries. If you are looking for a quick solution where persistence is not required and want something more approachable than PouchDB, Forerunner or IndexedDB, [take a look](http://www.taffydb.com/). You loose transactions with TaffyDB, but you get joins ... something that is missing in most NoSQL databases. Like JOQULAR, TaffyDB it is trivial to add query predicates. However, for all its elegance, under the covers TaffyDB is implemented as a bunch of filters on arrays. There are no indexes, so scalability to large volumes of data may be an issue. Finally, TaffyDB development stalled about two years ago.
 
 # Comparison Table
 
