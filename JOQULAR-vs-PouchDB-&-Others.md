@@ -16,11 +16,11 @@ PouchDB provides a complete analogue to CouchDB in the browser, or on the server
 
 PouchDB adds replication, triggers, versioning to what IndexedDB offers. We also find the Promise based code somewhat more approachable than IndexedDBs requests and event handlers. That being said, Google has a [Promise based Closure library for IndexedDB](http://docs.closure-library.googlecode.com/git/namespace_goog_db.html) as does Arron Powell with [db.js](http://aaronpowell.github.io/db.js/index.html).
 
-Like IndexedDB, queries are heavy on code and there is no built-in concept of classes. And, although we have not tested it, but we are suspicious PouchDB will not run queries as quickly as JOQULAR. This being said, we do think PouchDB is way cool and way great!
+Like IndexedDB, queries are heavy on code and there is no built-in concept of classes. And, although we have not tested it, but we are suspicious PouchDB will not run queries as quickly as JOQULAR. This being said, we do think PouchDB is way cool and way great if you are a CouchDB user!
 
 # Forerunner
 
-http://www.forerunnerdb.com/
+[Forerunner](http://www.forerunnerdb.com/) is to MongoDB as PouchDB is to CouchDB. If you are a MongoDB user looking for close to isomorphic code, this is for you. Like PouchDB, Forerunner provides drivers for IndexedDB and WebSQL and is more approachable than IndexedDB. Also like PouchDB and IndexedDB index specification is manual, there is no built-in concept of classes, and things can easily get code heavy. This being said, we do think Forerunner is way cool and way great if you are a CouchDB user!
 
 # TaffyDB
 
