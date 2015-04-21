@@ -1,0 +1,4 @@
+# Introduction
+
+JOQULAR is first and foremost a language for expressing queries. That being said, since the libraries associated with the reference implementation provide database like services, it is worth comparing it to other JavaScript databases.
+
