@@ -7,7 +7,7 @@ JOQULAR (JavaScript Object Query Language Representation)
 3. Extensible with just one line of code per predicate.
 4. Fully indexed in-memory database, 2x to 10x faster than linear search, faster than IndexedDB.
 5. Data and indexes represent the live state of JavaScript objects.
-6. Optional persistence.
+6. Automatic index configuration and optional persistence.
 
 ## Documentation Approach
 
