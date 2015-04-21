@@ -14,7 +14,7 @@ The JOQULAR library can optionally write objects and indexes to IndexedDB for pe
 
 PouchDB provides a complete analogue to CouchDB in the browser, or on the server using node.js. In the browser, it leverages IndexedDB heavily or WebSQL if IndexedDB is not supported. In node.js is leverages LevelUP. PouchDB can also serve as a direct proxy to CouchDB to provide isomorphic client/server code with a well known, stable and understood backend, i.e. CouchDB.
 
-Beyond IndexedDB capabilities, PouchDB adds replication, triggers, versioning, and the operators `<`, `<=`, `>=`, `>` plus others. We also find the Promise based code somewhat more approachable than IndexedDBs requests and event handlers. That being said, Google has a [Promise based Closure library for IndexedDB](http://docs.closure-library.googlecode.com/git/namespace_goog_db.html) as does Arron Powell with [db.js](http://aaronpowell.github.io/db.js/index.html).
+Beyond IndexedDB capabilities, PouchDB adds replication, triggers, versioning, and the operators `<`, `<=`, `>=`, `>` plus others. We also find the Promise based code somewhat more approachable than IndexedDBs requests and event handlers. Although, Google has a [Promise based Closure library for IndexedDB](http://docs.closure-library.googlecode.com/git/namespace_goog_db.html) as does Arron Powell with [db.js](http://aaronpowell.github.io/db.js/index.html).
 
 Although it lacks many of the database capabilities, JOQULAR has far more operators/predicates than PouchDB.
 
