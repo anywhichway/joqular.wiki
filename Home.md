@@ -2,12 +2,12 @@
 
 JOQULAR (JavaScript Object Query Language Representation)
 
-1) Serializable pattern and predicate based object matching for JavaScript
-2) More built-in predicates than most other other data query mechanisms
-3) Extensible with just one line of code per predicate
-4) Fully indexed in-memory database, 2x to 10x faster than linear search, faster than IndexedDB.
-5) Data and indexes represent the live state of your JavaScript objects
-6) Optional persistence
+1. Serializable pattern and predicate based object matching for JavaScript.
+2. More built-in predicates than most other other data query mechanisms.
+3. Extensible with just one line of code per predicate.
+4. Fully indexed in-memory database, 2x to 10x faster than linear search, faster than IndexedDB.
+5. Data and indexes represent the live state of your JavaScript objects.
+6. Optional persistence.
 
 ## Documentation Approach
 
@@ -16,7 +16,7 @@ The following sections of documentation are provided:
 1. An Introduction, History, Design Philosophy, and License on this page.
 2. An overview of [JOQULAR expressions](https://github.com/anywhichway/joqular/wiki/JOQULAR-Expressions)
 3. [How develop](https://github.com/anywhichway/joqular/wiki/Developing-With-JOQULAR) using joqularMatch, joqularFind, and their supporting functions like createIndex and joqularIndex.
-4. [Benchmarks](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks)
+4. [Benchmarks](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks).
 5. A description of the [internals](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals).
 6. [Comparisons to other client side JavaScript databases](https://github.com/anywhichway/joqular/wiki/JOQULAR-vs-PouchDB-&-Others), although JOQULAR can also be used on the server in node.js.
 
