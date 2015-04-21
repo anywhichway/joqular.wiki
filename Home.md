@@ -27,24 +27,24 @@ The standard JOQULAR release provides:
 1) A means for expressing serializable data queries in JSON, this includes expressing predicate function calls like `has`, `intersects` or `isNaN`. All keys in JSON objects become either references to values, references to nested objects, or references to predicates. By declaring functions on prototypes as predicates, the language is almost infinitely extendable, e.g. using {has: <value>} is legal for Sets by default but becomes legal for Arrays with just one line of code, e.g.
 
 ````
-(Array.protoype.has = function(value) { return this.indexOf(value)>=0; }).predicate = true;
+(Array.protoype.has=function(value){return this.indexOf(value)>=0;}).predicate=true;
 ````
 
 2) A library that implements the ability to match in memory JavaScript objects, e.g.
 
 ````
-this.joqularMatch({name: {match: /S*/g, age: {gt: 24}}) // returns a true if name starts with S and age > 24
+this.joqularMatch({name:{match:/S*/g,age:{gt:24}}) // true if name starts with S and age > 24
 ````
 
 3) A library that implements a high speed, indexed, in-memory database of JavaScript objects that is always up to date with the current state of the objects, e.g.
 
 ````
-var o1 = {pairs: [[1,2],[3,4],[5,6]]};
-var o2 = {pairs: [[3,4],[5,6],[1,2]]};
-var o3 = {pairs: [[3,4],[5,6],[7,8]]};
-Object.find({pairs: {contains: [1,2]}}) // returns [o1,o2]
-o1.pairs[0][0] = [7,8];
-Object.find({pairs: {contains: [1,2]}}) // returns [o2]
+var o1={pairs:[[1,2],[3,4],[5,6]]};
+var o2={pairs:[[3,4],[5,6],[1,2]]};
+var o3={pairs:[[3,4],[5,6],[7,8]]};
+Object.find({pairs:{contains:[1,2]}}) // returns [o1,o2]
+o1.pairs[0][0]=[7,8];
+Object.find({pairs:{contains:[1,2]}}) // returns [o2]
 ````
 
 Depending on the disbursement and ordering of data, querying this database can be 5x to 10x faster than linear searches. Because JOQULAR defers 75% of the indexing effort until the first query requiring the index, the cost of indexing is marginal, i.e. perhaps 2x slower than array insertion. Subsequent queries use a cached index until it is invalidated by an update or delete. See [benchmark page](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks) for details.
