@@ -15,7 +15,7 @@ The following sections of documentation are provided:
 
 1. An Introduction, History, Design Philosophy, and License on this page.
 2. An overview of [JOQULAR expressions](https://github.com/anywhichway/joqular/wiki/JOQULAR-Expressions)
-3. How develop using joqularMatch, joqularFind, and their supporting functions like createIndex and joqularIndex.
+3. [How develop](https://github.com/anywhichway/joqular/wiki/Developing-With-JOQULAR) using joqularMatch, joqularFind, and their supporting functions like createIndex and joqularIndex.
 4. [Benchmarks](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks)
 5. A description of the [internals](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals).
 6. Comparisons to other client side JavaScript databases, although JOQULAR can also be used on the server in node.js.
