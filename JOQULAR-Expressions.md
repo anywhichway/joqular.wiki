@@ -3,12 +3,43 @@
 Patterns take the general format:
 
 ````
-{<key | operator | predicate>:<primitive | deferred | predicate | object>}
+<pattern> = {<key>: {<key | operator | predicate>:<primitive | deferred | predicate | object>},[...<pattern>]}
 ````
+
+Most patterns can be serialized. Those that can't are ones that you pass functions into, e.g. some, every, forall, exists, etc.
 
 Here are some examples:
 
+````
+{name: 'Joe'} // everyone named Joe
 
+{name: {eq: 'Joe'}} // everyone named Joe
+
+{age: {gte: 18}, gender: 'female'}} // all adult women
+
+{age: {gte: 18}, gender: 'female', 
+                 address: {zipcode: {in: [98110,98101]}}}} // adult women Bainbridge Island and downtown Seattle
+
+{father: {father: {name: {'/': 'name'}}}} // all grandsons named the same as their grandfather
+
+{partner1: {gender: {'..partner2': 'gender'}}} // all partners who are partnered with the same gender
+
+{partner1: {gender: {neq: {'..partner2': 'gender'}}}} // all partners who are not partnered with the same gender
+
+{name: 'Joe', {children: {some: function(child) { return child.isSick; }}}} // Joe's children, if any are sick
+
+{name: 'Joe', {children: {every: function(child) { return child.isSick; }}}} // Joe's children, if all are sick
+
+{gender: 'female', {forall: function(object) { return object.name==='Jo'; }}} // [], unless all females are Jo
+
+{gender: 'female', {exists: function(object) { return object.name==='Jo'; }}} // all females if any are Jo
+
+{name: {soundex: 'Joe'}} // anyone named Joe or Jo
+
+function authorized() { return this.voluteer }.predicate=true;
+{age: {lt: 21}, {$: authorized}}} // anyone who is under 21 and a voluteer 
+
+````
 
 # Special Pattern Operators
 
