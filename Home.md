@@ -1,6 +1,17 @@
+# Summary
+
+JOQULAR (JavaScript Object Query Language Representation)
+
+1) Serializable pattern and predicate based object matching for JavaScript
+2) More built-in predicates than most other other data query mechanisms
+3) Extensible with just one line of code per predicate
+4) Fully indexed in-memory database, 2x to 10x faster than liner search, faster than IndexedDB.
+5) Data and indexes represent the live state of your JavaScript objects
+6) Optional persistence
+
 # Introduction
 
-The standard JOQULAR (JavaScript Object Query Language Representation) release is:
+The standard JOQULAR release provides:
 
 1) A means for expressing serializable data queries in JSON, this includes expressing predicate function calls like `has`, `intersects` or `isNaN`. All keys in JSON objects become either references to values, references to nested objects, or references to predicates. By declaring functions on prototypes as predicates, the language is almost infinitely extendable, e.g. using {has: <value>} is legal for Sets by default but becomes legal for Arrays with just one line of code, e.g.
 
@@ -21,21 +32,25 @@ var o1 = {pairs: [[1,2],[3,4],[5,6]]};
 var o2 = {pairs: [[3,4],[5,6],[1,2]]};
 var o3 = {pairs: [[3,4],[5,6],[7,8]]};
 Object.find({pairs: {contains: [1,2]}}) // returns [o1,o2]
+o1.pairs[0][0] = [7,8];
+Object.find({pairs: {contains: [1,2]}}) // returns [o2]
 ````
 
-Depending on the disbursement and ordering of data, querying this database can be 5x to 10x or more faster than linear searches. Adding instances of any class to the database is far easier than creating and maintaining your own indexing mechanism. It is done with one call, e.g.
+Depending on the disbursement and ordering of data, querying this database can be 5x to 10x faster than linear searches. Because JOQULAR defers 75% of the indexing effort until the first query requiring the index, the cost of indexing is marginal, i.e. perhaps 2x slower than array insertion. Subsequent queries use a cached index until it is invalidated by an update or delete. See benchmark page for details.
+
+Adding instances of any class to the database is far easier than creating and maintaining your own indexing mechanism. It is done with one call that results in properties of the class, including potential method calls, to be indexed when future instances are created, e.g.
 
 ````
-MyClass = JOQULAR.createIndex(MyClass); // future instances of MyClass will now be searchable using MyClass.joqularFind
+MyClass = JOQULAR.createIndex(MyClass);
 ````
 
 ## History
 
-The basic classes that implement JOQULAR were at the core of a multi-database query engine used by AnyWhichWay on client projects. This engine has the ability to query and update Google Cloud Datastore, Quickbase, Elastic Search, and some Amazon AWS services using the same expression language. We did not feel the entire engine was at a quality level it could be released; so we extracted the best parts and are making them available separately. JOQULAR is the first and most broad reaching. The second is RIJS, pronounced "Regis", (Relational Referential Integrity For JavaScript) which we plan to release in June.
+The basic code from which JOQULAR is derived was at the core of a multi-database query engine used by AnyWhichWay on client projects. This engine has the ability to query and update Google Cloud Datastore, Quickbase, Elastic Search, and some Amazon AWS services using the same expression language. The engine provides most SQL operations like `JOIN`, `UNION`, `TOP`, as well as summary routines like `SUM`, `AVG`, `TOTAL`, `STDEV`, etc. We did not feel the entire engine was at a quality level it could be released; so we extracted the best parts and are making them available separately. JOQULAR is the first and most broad reaching. The second is RIJS, pronounced "Regis", (Relational Referential Integrity For JavaScript) which we plan to release in June.
 
 ## Design Philosophy
 
-The intent is to keep the libary modular, light weight and approachable. Hence:
+The intent is to keep the library modular, light weight and approachable. Hence:
 
 1. Standard Javascript syntax and semantics are leveraged and a specialized parser is not required. All expressions are represented as JSON with a few additional reserved words for keys, e.g. `gt`, `gte`, etc.
 2. The libraries have no external dependencies.
@@ -47,10 +62,12 @@ The following sections of documentation are provided:
 
 1. An overview of JOQULAR expressions
 2. How to use joqularMatch, joqularFind, and their supporting functions like createIndex and joqularIndex.
-3. A description of the in-memory database internals
+3. Benchmarks
+4. A description of the in-memory database internals
+5. Comparisons to other client side JavaScript databases, although JOQULAR can also be used on the server in node.js.
 
 ## License
 
-The language expression, to the degree that it can be copyrighted, is provided under the Creative Commons License.
+The language expression, to the degree that it can be copyrighted (if at all), is provided under the Creative Commons License.
 
 The library code is provided under the GPL 3 License.
