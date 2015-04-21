@@ -57,7 +57,7 @@ MyClass = JOQULAR.createIndex(MyClass);
 
 ## History
 
-The basic code from which JOQULAR is derived was at the core of a multi-database query engine used by AnyWhichWay on client projects. This engine has the ability to query and update Google Cloud Datastore, Quickbase, Elastic Search, and some Amazon AWS services using the same expression language. The engine provides most SQL operations like `JOIN`, `UNION`, `TOP`, as well as summary routines like `SUM`, `AVG`, `TOTAL`, `STDEV`, etc. We did not feel the entire engine was at a quality level it could be released; so we extracted the best parts and are making them available separately. JOQULAR is the first and most broad reaching. The second is RIJS, pronounced "Regis", (Relational Referential Integrity For JavaScript) which we plan to release in June.
+The basic code from which JOQULAR is derived is at the core of a multi-database query engine used by AnyWhichWay on client projects. This engine has the ability to query and update Google Cloud Datastore, Quickbase, Elastic Search, and some Amazon AWS services using the same expression language. The engine provides most SQL operations like `JOIN`, `UNION`, `TOP`, as well as summary routines like `SUM`, `AVG`, `TOTAL`, `STDEV`, etc. We did not feel the entire engine was at a quality level it could be released; so we extracted the best parts and are making them available separately. JOQULAR is the first and most broad reaching. The second is RIJS, pronounced "Regis", (Relational Referential Integrity For JavaScript) which we plan to release in June.
 
 ## Design Philosophy
 
