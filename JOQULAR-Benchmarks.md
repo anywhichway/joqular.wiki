@@ -17,7 +17,8 @@ function TestObject(id) {
 10,000 instances with id values dispersed randomly between 1 and 100.
 
 A search value is randomly generated so the result set is usually around 100 records.
-10 test runs were conducted with the average time computed for each metric throwing out the highs and lows
+
+10 test runs with the average time computed for each metric (insert, index, save, find, load) throwing out the highs and lows.
 
 # Results
 
