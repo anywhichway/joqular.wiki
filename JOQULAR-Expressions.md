@@ -3,12 +3,25 @@
 Patterns take the general format:
 
 ````
-<pattern> = {<key>: {<key | operator | predicate>:<primitive | deferred | predicate | object>},[...<pattern>]}
+<pattern> = {<key>: {<key | operator | predicate | function>:<primitive | deferred | predicate | object>},[...<pattern>]}
 ````
 
 Most patterns can be serialized. Those that can't are ones that you pass functions into, e.g. some, every, forall, exists, etc.
 
-Here are some examples:
+The pattern matching language is identical for objects and indexed lookups, i.e. the same pattern matching expressions are used for `joqularMatch` and `joqularFind` even though one operates against indexes and the other operates against objects.
+
+Whether or not a pattern key value is a literal to be compared or a predicate or regular method to be called on an object being matched is based on the object being matched; hence, a pattern match can operate differently on objects that have literal values or predicate methods or regular methods. For example,
+
+````
+{name: function(value) { if value==='Joe' }.predicate=true}.joqularMatch({name: 'Joe'}); // true
+{name: function(value) { if value==='Joe' }.predicate=true}.joqularMatch({name: 'Bill'}); // false
+{name: 'Joe'}.joqularMatch({name: 'Joe'}); // true
+{name: 'Joe'}.joqularMatch({name: 'Bill'}); // false
+{name: function(value) { return value }}.joqularMatch({name: 'Joe'}); // true
+{name: function(value) { return value }}.joqularMatch({name: 'Bill'}); // true
+````
+
+# Example Patterns
 
 ````
 // everyone named Joe
@@ -38,18 +51,18 @@ Here are some examples:
 // Joe's children, if all are sick
 {name: 'Joe', {children: {every: function(child) { return child.isSick; }}}} 
 
-// [], unless all females are Jo
+// [], unless all females are named Jo
 {gender: 'female', {forall: function(object) { return object.name==='Jo'; }}} 
 
-// all females if any are Jo
+// all females if any are named Jo
 {gender: 'female', {exists: function(object) { return object.name==='Jo'; }}} 
 
 // anyone named Joe or Jo
 {name: {soundex: 'Joe'}} 
 
-// anyone who is under 21 and a authroized, i.e. a volunteer 
+// anyone who is under 21 and a authorized, i.e. a volunteer 
 function authorized() { return this.volunteer }.predicate=true;
-{age: {lt: 21}, {$: authorized}}} 
+{age: {lt: 21}, {'/': authorized}}} 
 
 ````
 
@@ -57,18 +70,18 @@ function authorized() { return this.volunteer }.predicate=true;
 
 |         | Pattern       | Functionality |
 |---------|---------------|---------------|
-| .       | x             |   Matches objects when the value from the key in the current object provided as a value for `.` matches the current value.|
-| ..      | x             |  Matches objects when the value from the key in the parent object provided as a value for `..` matches the current value. |
-| ..<childkey>      | x             |  Matches objects when the value from the key in the parent objects child provided as a value for `..` matches the current value. |
-| /       | x             |  Matches objects when the value from the key in the root object provided as a value for `/` matches the current value. |
-| /<childkey>       | x             |  Matches objects when the value from the key in the root objects child provided as a value for `/` matches the current value. |
-| $       | x             |  Matches objects when the function provided as as the key is invoked with the object at the `this` reference returns true. |
+| .       | x             |   Matches objects when the value from the key in the current object provided as a value for `.` matches the current value, e.g. {value1: 1, value2:2}.joquularMatch({value1: {'.': 'value2'}}).|
+| ..      | x             |  Matches objects when the value from the key in the parent object provided as a value for `..` matches the current value, e.g. {value: 1, child: {value: 1}}.joqularMatch({child: {'..': 'value'}}). |
+| ..<childkey>      | x             |  Matches objects when the value from the key in the parent objects child provided as a value for `..<childkey>` matches the current value, e.g. {child1: {value: 1}, child2: {value: 1}}.joqularMatch({child1: {value: {'..child2': 'value'}}). |
+| /       | x             |  Matches objects when the value from the key in the root object provided as a value for `/` matches the current value, e.g. {value: 1, child: {value: 1}}.joqularMatch({child: {'/': 'value'}}). |
+| /<childkey>       | x             |  Matches objects when the value from the key in the root objects child provided as a value for `/<childkey>` matches the current value, e.g. {child1: {value: 1}, child2: {value: 1}}.joqularMatch({child1: {value: {'/child2': 'value'}}) |
+| $       | x             |  Matches objects when `true' is returned by the function provided as the key value is invoked with the object as the argument,e.g. joqularFind({age: {$: 'isNaN'}}) has a pattern that is serializable, whereas joqularFind({age: isNaN}) does not. |
 | @       | Reserved      |  Reserved for future implementation of temporal logic. |
 | #       | Reserved      |  Reserved for future implementation of version logic. |
 | forall  | x             |  Matches all objects associated with key if function associated with key returns true for all objects. |
 | exists  | x             |  Matches all objects associated with key if function associated with key returns true for any object. |
 
-# Supported Operators/Predicates
+# Additional Operators/Predicates
 
 |            | Boolean | Number | String | Object | Array   | Set     | Date | Period | Time | Duration |
 |------------|---------|--------|--------|--------|---------|---------|------|--------|------|----------|
@@ -94,12 +107,3 @@ function authorized() { return this.volunteer }.predicate=true;
 | touches    |         |        |        |        | x       | x       |      | x      |      |          |
 | every      |         |        |        |        | x       | x       |      |        |      |          |
 | some       |         |        |        |        | x       | x       |      |        |      |          |
-| startsWith |         |        |        |        | x       | x       |      | x      |      | x        |
-| endsWith   |         |        |        |        | x       | x       |      | x      |      | x        |
-| hasCount   |         |        |        |        |         |         |      |        |      |          |
-| hasTotal   |         |        |        |        |         |         |      |        |      |          |
-| hasAvg     |         |        |        |        | x       | x       |      |        |      |          |
-| hasMin     |         |        |        |        | x       | x       |      |        |      |          |
-| hasMax     |         |        |        |        | x       | x       |      |        |      |          |
-| hasStdDev  |         |        |        |        | x       | x       |      |        |      |          |
-| hasVar     |         |        |        |        | x       | x       |      |        |      |          |
