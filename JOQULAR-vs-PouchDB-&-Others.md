@@ -16,15 +16,13 @@ PouchDB provides a complete analogue to CouchDB in the browser, or on the server
 
 Beyond IndexedDB capabilities, PouchDB adds replication, triggers, versioning, and the operators `<`, `<=`, `>=`, `>` plus others. We also find the Promise based code somewhat more approachable than IndexedDBs requests and event handlers. Although, Google has a [Promise based Closure library for IndexedDB](http://docs.closure-library.googlecode.com/git/namespace_goog_db.html) as does Arron Powell with [db.js](http://aaronpowell.github.io/db.js/index.html).
 
-PouchDB has an invasive id mechanism, i.e. you have to add an `_id` key to each object to add to the database. IndexedDB and JOQULAR do not not require this and can manage hidden ids behind the scenes.
-
 Although it lacks many of the database capabilities, JOQULAR has far more operators/predicates than PouchDB.
 
-Like IndexedDB, queries are heavy on code and there is no built-in concept of classes. This being said, we do think PouchDB is way cool and way great if you are a CouchDB user!
+PouchDB is adopting the PouchDB Find Plugin (inspired by MongoDB). We advise you use it unless you want code-heavy map-reduce based query functionality. Like IndexedDB, indexes must be created manually and there is no built-in concept of classes. This being said, we do think PouchDB is way cool and way great if you are a CouchDB user!
 
 # Forerunner
 
-[Forerunner](http://www.forerunnerdb.com/) is to MongoDB as PouchDB is to CouchDB. If you are a MongoDB user looking for close to isomorphic code, this is for you. Like PouchDB, Forerunner provides drivers for IndexedDB and WebSQL and is more approachable than IndexedDB. Additionally, Forerunner adds some useful UI data-binding utilities. Also like PouchDB and IndexedDB, index specification is manual, there is no built-in concept of classes, things can easily get code heavy and the operator/predicate set is somewhat limited (although far more than IndexedDB). This being said, we do think Forerunner is way cool and way great if you are a MongoDB user!
+[Forerunner](http://www.forerunnerdb.com/) is to MongoDB as PouchDB is to CouchDB. If you are a MongoDB user looking for close to isomorphic code, this is for you. Like PouchDB, Forerunner provides drivers for IndexedDB and WebSQL and is more approachable than IndexedDB. Additionally, Forerunner adds some useful UI data-binding utilities. Also like PouchDB and IndexedDB, index specification is manual, there is no built-in concept of classes, and the operator/predicate set is somewhat limited (although far more than IndexedDB). This being said, we do think Forerunner is way cool and way great if you are a MongoDB user!
 
 # TaffyDB
 
