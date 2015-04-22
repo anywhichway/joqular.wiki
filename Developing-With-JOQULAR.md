@@ -12,7 +12,9 @@ There are only a few functions you need to be familiar with to develop with JOQU
 
 5. For convenience, JOQULAR also provides Period, Time, and Duration classes.
 
-# JOQULAR.enhance(constructor,config)
+# API
+
+##  JOQULAR.enhance(constructor,config)
 
 `.enhance` re-writes the passed in constructor and returns a new constructor. See the internals page for more details on this process.
 
@@ -32,37 +34,37 @@ datastore: {
 }
 ````
 
-## enhancePrimitives
+### enhancePrimitives
 
-## enhanceArray
+### enhanceArray
 
-## enhanceSet
+### enhanceSet
 
-## enhanceDate
+### enhanceDate
 
-## index
+### index
 
-## datastore
+### datastore
 
-### name
+#### name
 
-### type
+#### type
 
-### format
+#### format
 
 
-# <instance>.joqularMatch(joqularExpression)
+## <instance>.joqularMatch(joqularExpression)
 
-# JOQULAR.createIndex(constructor[,autoindex,asynch,name])
+## JOQULAR.createIndex(constructor[,autoindex,asynch,name])
 
-# <constructor>.joqularFind(joqularExpression[,asynch])
+## <constructor>.joqularFind(joqularExpression[,asynch])
 
-# <constructor>.joqularIndex(joqularExpression[,asynch])
+## <constructor>.joqularIndex(joqularExpression[,asynch])
 
-# <constructor>.joqularSave(asynch)
+## <constructor>.joqularSave(asynch)
 
 Note that `asynch` is not optional because most databases will either be remote or do not themselves support synchronous save. Passing in a function will result in a callback and return `null`. Passing in true will return a Promise.
 
-# <constructor>.joqularLoad(asynch)
+## <constructor>.joqularLoad(asynch)
 
 Note that `asynch` is not optional because most databases will either be remote or do not themselves support synchronous load. Passing in a function will result in a callback and return `null`. Passing in true will return a Promise.
