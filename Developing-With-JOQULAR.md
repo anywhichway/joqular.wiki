@@ -14,6 +14,8 @@ There are only a few functions you need to be familiar with to develop with JOQU
 
 # API
 
+JOQULAR provides a Three Way You Choose API. Almost all functions can return a value synchronously. When an __asynch argument is provided as a function with signature `function(err,result) { ... }`, __result is what would have been the return value. When `true` is provided for the value of __asynch, then a Promise is returned that will resolve to what would have been the return value.
+
 ##  JOQULAR.enhance(constructor,config)
 
 `.enhance` re-writes the passed in constructor and returns a new constructor. See the internals page for more details on this process.
@@ -52,12 +54,27 @@ datastore: {
 
 #### format
 
+__psuedo-blob - stores everything as two values in the underlying database, a map of unique ids to objects and the index, at the terminal nodes of which are stored arrays of keys. See the Internals page for more detail.
 
-## <instance>.joqularMatch(joqularExpression)
+__objects (not yet implemented) - stores objects as separate entities in the underlying database and the index as a single entity. This may cause a performance penalty, but it also means the data can be queried using other means and other database services such as replication can be used.
+
+## <instance>.joqularMatch(joqularExpression[,asynch])
+
+Returns `true` if the instance matches the expression, otherwise `false`. Extremely fast, so using `async` is provided only for stylistic consistency.
 
 ## JOQULAR.createIndex(constructor[,autoindex,asynch,name])
 
+Re-writes the constructor and returns a new one.
+
+__autoindex - creates the new constructor so that objects are automatically indexed
+
+__asynch - creates a constructor that asynchronously indexes, ignored if __autoindx is false. As a result, it will return null or a Promise of a new object not an actuall new instance based on the constructor. Be very careful using this option.
+
+__name - REQUIRED if using Internet Explorer. The re-written constructor uses the same name as the __constructor provided as an argument. Internet Explorer does not support the `.name` attribute on functions, so you must provide it.
+
 ## <constructor>.joqularFind(joqularExpression[,asynch])
+
+Returns `true` if the instance matches the expression, otherwise `false`. Extremely fast, so using `async` is provided only for stylistic consistency.
 
 ## <constructor>.joqularIndex(joqularExpression[,asynch])
 
