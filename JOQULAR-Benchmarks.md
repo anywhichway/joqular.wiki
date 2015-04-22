@@ -4,6 +4,7 @@ Processor: Intel(R) Core(TM) i7-4510U CPU @2.00Ghz
 RAM: 8.00GB
 Operating System: 64-bit Windows 8
 Browser: Chrome Version 42.0.2311.90 m
+Disk Drive: Solid State
 
 # Test Object
 
@@ -15,15 +16,27 @@ function TestObject(id) {
 
 # Sample Description
 
-100,000 objects
+10,000 objects
 id values dispersed randomly between 1 and 100
+10 test runs with the average value for each metric throwing out the highs and lows
 
 # Results
 
-Storage Name
-Create Index Find Persist
-{id: 50}
-{id: {lt: 50}}
-{id: {gt: 50}}
+For some databases it is not possible to measure index speed independent of insert or even independent of disk save, only total persistence time can be measured. The times are in milliseconds. For data addition type metrics the value is for the entire sample set, e.g. 10,000 records are saved in 0.20 milliseconds by JOQULAR. For find, the number represents to time to find a set of records associated with a random number within the test sample.
+
+JOQULAR has a 0.00 insertion time because it uses the JavaScript objects in memory and only saves on command.
+
+We are not experts with PouchDB, IndexedDB, or Forerunner. We welcome feedback on how we can make the benchmarking code for those databases run faster.
+
+|           | Insert | Index  | Insert + Index | Save | Total Persist Time | Find     | Load |
+|------------|--------|--------|----------------|------|--------------------|----------|------|
+| Linear     |        |        |                |      |                    | 3.98     |      |
+| JOQULAR    | 0.00   | 135.87 | 135.87         | 0.20 | 136.07             | 0.15     | 0.17 |
+| Forerunner | 138.57 |        | 138.57         | 3.75 | 142.32             | 0.33     | 0.03 |
+| PouchDB    |        |        |                |      | 3723.22            | 24578.74 |      |
+| IndexedDB  |        |        |                |      | 1825.34            | 4098.06  |      |
+
+
+
 
 
