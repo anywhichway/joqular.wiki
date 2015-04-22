@@ -6,7 +6,7 @@ Operating System: 64-bit Windows 8
 Browser: Chrome Version 42.0.2311.90 m
 Disk Drive: Solid State
 
-# Sample Description
+# Test Sample & Parameters
 
 ````
 function TestObject(id) {
@@ -15,8 +15,6 @@ function TestObject(id) {
 ````
 
 10,000 instances with id values dispersed randomly between 1 and 100.
-
-# Test Parameters
 
 A search value is randomly generated so the result set is usually around 100 records.
 10 test runs were conducted with the average time computed for each metric throwing out the highs and lows
