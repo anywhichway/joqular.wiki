@@ -16,9 +16,11 @@ PouchDB provides a complete analogue to CouchDB in the browser, or on the server
 
 Beyond IndexedDB capabilities, PouchDB adds replication, triggers, versioning, and the operators `<`, `<=`, `>=`, `>` plus others. We also find the Promise based code somewhat more approachable than IndexedDBs requests and event handlers. Although, Google has a [Promise based Closure library for IndexedDB](http://docs.closure-library.googlecode.com/git/namespace_goog_db.html) as does Arron Powell with [db.js](http://aaronpowell.github.io/db.js/index.html).
 
+PouchDB has an invasive id mechanism, i.e. you have to add an `_id` key to each object to add to the database. IndexedDB and JOQULAR do not not require this and can manage hidden ids behind the scenes.
+
 Although it lacks many of the database capabilities, JOQULAR has far more operators/predicates than PouchDB.
 
-Like IndexedDB, queries are heavy on code and there is no built-in concept of classes. And, although we have not tested it, but we are suspicious PouchDB will not run queries as quickly as JOQULAR. This being said, we do think PouchDB is way cool and way great if you are a CouchDB user!
+Like IndexedDB, queries are heavy on code and there is no built-in concept of classes. This being said, we do think PouchDB is way cool and way great if you are a CouchDB user!
 
 # Forerunner
 
