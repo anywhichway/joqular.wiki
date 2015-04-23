@@ -39,14 +39,14 @@ console.log("Matched: " + p1.joqularMatch({age: {eq: 18}})); // prints null
 console.log("Found: " + JSON.stringify(Person.joqularFind({age: 24}))); // prints [{name: 'Joe', age: 24}]
 console.log("Found: " + JSON.stringify(Person.joqularFind({age: {gt: 16}}))); // prints [{name: 'Joe', age: 24},{name: 'Mary', age: 18}]
 
-// save them, waiting 1 second for the operation to complete
+// save them,
 Person.joqularSave().then(function(saved) {
 	console.log("Saved " + saved + " records");
 	// clear the index from memory, but leave the data on disk
 	Person.joqularClear(true);
 	// you can't find them
 	console.log("Found: " + JSON.stringify(Person.joqularFind({name: 'Joe'}))); // prints []
-	// load them, waiting 1 second fro operation to complete
+	// load them
 	Person.joqularLoad().then(function(loaded) {
 		console.log("Loaded " + loaded + " records");
 		// say hello to Joe!
