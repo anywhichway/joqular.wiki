@@ -1,9 +1,13 @@
 # Platform
 
 Processor: Intel(R) Core(TM) i7-4510U CPU @2.00Ghz
+
 RAM: 8.00GB
+
 Operating System: 64-bit Windows 8
+
 Browser: Chrome Version 42.0.2311.90 m
+
 Disk Drive: Solid State
 
 # Test Sample & Parameters
