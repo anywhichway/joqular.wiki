@@ -68,22 +68,7 @@ function authorized() { return this.volunteer }.predicate=true;
 
 ````
 
-# Special Pattern Operators
-
-|         | Pattern       | Functionality |
-|---------|---------------|---------------|
-| .       | x             |   Matches objects when the value from the key in the current object provided as a value for `.` matches the current value, e.g. {value1: 1, value2:2}.joquularMatch({value1: {'.': 'value2'}}).|
-| ..      | x             |  Matches objects when the value from the key in the parent object provided as a value for `..` matches the current value, e.g. {value: 1, child: {value: 1}}.joqularMatch({child: {'..': 'value'}}). |
-| ..<childkeypath>      | x             |  Matches objects when the value from the key in the parent objects child provided as a value for `..<childkeypath>` matches the current value, e.g. {child1: {value: 1}, child2: {value: 1}}.joqularMatch({child1: {value: {'..child2': 'value'}}). <childkeypath> can contain sub-paths delimited by ".", e.g. {'../child1.address': 'zipcode'}.
-| /       | x             |  Matches objects when the value from the key in the root object provided as a value for `/` matches the current value, e.g. {value: 1, child: {value: 1}}.joqularMatch({child: {'/': 'value'}}). |
-| /<childkeypath>       | x             |  Matches objects when the value from the key in the root objects child provided as a value for `/<childkeypath>` matches the current value, e.g. {child1: {value: 1}, child2: {value: 1}}.joqularMatch({child1: {value: {'/child2': 'value'}}) <childkeypath> can contain sub-paths delimited by ".",e.g. {'/child1.address': 'zipcode'}.|
-| $       | x             |  Matches objects when `true' is returned by the function provided as the key value is invoked with the object as the argument,e.g. joqularFind({age: {$: 'isNaN'}}) has a pattern that is serializable, whereas joqularFind({age: isNaN}) does not. |
-| @       | Reserved      |  Reserved for future implementation of temporal logic. |
-| #       | Reserved      |  Reserved for future implementation of version logic. |
-| forall  | x             |  Matches all objects associated with key if function associated with key returns true for all objects. |
-| exists  | x             |  Matches all objects associated with key if function associated with key returns true for any object. |
-
-# Additional Operators/Predicates
+# Operators/Predicates
 
 |            | Boolean | Number | String | Object | Array   | Set     | Date | Period | Time | Duration |
 |------------|---------|--------|--------|--------|---------|---------|------|--------|------|----------|
@@ -109,3 +94,18 @@ function authorized() { return this.volunteer }.predicate=true;
 | touches    |         |        |        |        | x       | x       |      | x      |      |          |
 | every      |         |        |        |        | x       | x       |      |        |      |          |
 | some       |         |        |        |        | x       | x       |      |        |      |          |
+
+# Special Pattern Operators
+
+|         | Pattern       | Functionality |
+|---------|---------------|---------------|
+| .       | x             |   Matches objects when the value from the key in the current object provided as a value for `.` matches the current value, e.g. {value1: 1, value2:2}.joquularMatch({value1: {'.': 'value2'}}).|
+| ..      | x             |  Matches objects when the value from the key in the parent object provided as a value for `..` matches the current value, e.g. {value: 1, child: {value: 1}}.joqularMatch({child: {'..': 'value'}}). |
+| ..<childkeypath>      | x             |  Matches objects when the value from the key in the parent objects child provided as a value for `..<childkeypath>` matches the current value, e.g. {child1: {value: 1}, child2: {value: 1}}.joqularMatch({child1: {value: {'..child2': 'value'}}). <childkeypath> can contain sub-paths delimited by ".", e.g. {'../child1.address': 'zipcode'}.
+| /       | x             |  Matches objects when the value from the key in the root object provided as a value for `/` matches the current value, e.g. {value: 1, child: {value: 1}}.joqularMatch({child: {'/': 'value'}}). |
+| /<childkeypath>       | x             |  Matches objects when the value from the key in the root objects child provided as a value for `/<childkeypath>` matches the current value, e.g. {child1: {value: 1}, child2: {value: 1}}.joqularMatch({child1: {value: {'/child2': 'value'}}) <childkeypath> can contain sub-paths delimited by ".",e.g. {'/child1.address': 'zipcode'}.|
+| $       | x             |  Matches objects when `true' is returned by the function provided as the key value is invoked with the object as the argument,e.g. joqularFind({age: {$: 'isNaN'}}) has a pattern that is serializable, whereas joqularFind({age: isNaN}) does not. |
+| @       | Reserved      |  Reserved for future implementation of temporal logic. |
+| #       | Reserved      |  Reserved for future implementation of version logic. |
+| forall  | x             |  Matches all objects associated with key if function associated with key returns true for all objects. |
+| exists  | x             |  Matches all objects associated with key if function associated with key returns true for any object. |
