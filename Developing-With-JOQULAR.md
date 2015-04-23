@@ -14,13 +14,13 @@ There are only a few functions you need to be familiar with to develop with JOQU
 
 # API
 
-JOQULAR provides a Three Way You Choose API. Almost all functions can return a value synchronously. When an _asynch_ argument is provided as a function with signature `function(err,result) { ... }`, _result_ is what would have been the return value. When `true` is provided for the value of _asynch_, then a Promise is returned that will resolve to what would have been the return value.
+JOQULAR provides a Three Way You Choose API. Almost all functions can return a value synchronously. When an _asynch_ argument is provided as a function with signature _function(err, result) { ... }_, _result_ is what would have been the return value. When *true* is provided for the value of _asynch_, then a Promise is returned that will resolve to what would have been the return value.
 
-##  JOQULAR.enhance(constructor,config)
+##  JOQULAR.enhance(constructor, config)
 
-`.enhance` re-writes the passed in constructor and returns a new constructor. See the [Internals page](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals) for more details on this process.
+_.enhance_ re-writes the passed in constructor and returns a new constructor. See the [Internals page](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals) for more details on this process.
 
-`config` has the following structure and keys:
+_config_ has the following structure and keys:
 
 ````
 {
