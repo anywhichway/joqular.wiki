@@ -108,15 +108,13 @@ The constructor returned from _ehance_  will include the methods _joqularFind_ a
 
 ### datastore
 
-_name - Any string name for the database.
+_name_ - Any string name for the database.
 
-_type - Currently the only supported value is "IndexedDB" and it must be provided.
+_type_ - Currently the only supported value is "IndexedDB" and it must be provided.
 
-_format
+_format = "psuedo-blob"_ - stores everything as two values in the underlying database, a map of unique ids to objects and the index, at the terminal nodes of which are stored arrays of keys. See the [Internals](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals) page for more detail.
 
-"psuedo-blob" - stores everything as two values in the underlying database, a map of unique ids to objects and the index, at the terminal nodes of which are stored arrays of keys. See the [Internals](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals) page for more detail.
-
-"objects" **(not yet implemented)** - stores objects as separate entities in the underlying database and the index as a single entity. This may cause a performance penalty, but it also means the data can be queried using other means and other database services such as replication can be used.
+_format = "objects"_  **(not yet implemented)** - stores objects as separate entities in the underlying database and the index as a single entity. This may cause a performance penalty, but it also means the data can be queried using other means and other database services such as replication can be used.
 
 ## <instance>.joqularMatch(joqularExpression[,asynch])
 
@@ -138,15 +136,15 @@ Returns an array of objects as instances of _<constructor>_ that match the _joqu
 
 ## <constructor>.joqularIndex(object [,asynch])
 
-Adds the object to the index of _<constructor>_. The object must either satisfy _object instanceof <constructor>_ or have as its constructor _Object_, in which case, when it is retrieved from the index it will be as an instance of _<constructor>_. Indexing is very fast and only partial in nature. It is completed when the first query tried to access the terminal value node of an index. Hence, you can, and we suggest, avoid using the _asynch_ option, your code will be easier to read.
+Adds the object to the index of _<constructor>_. The object must either satisfy _object instanceof <constructor>_ or have as its constructor _Object_, in which case, when it is retrieved from the index it will be as an instance of _<constructor>_. Indexing is very fast and only partial in nature. It is ultimately completed when the first query tries to access the terminal value node of an index. Hence, you can, and we suggest, avoid using the _asynch_ option, your code will be easier to read.
 
-## <constructor>.joqularSave(asynch)
+## <constructor>.joqularSave(waitOrAsynch)
 
-Note that _asynch_ is not optional because most databases will either be remote or do not themselves support synchronous save. Passing in a function will result in a callback and return _null_. Passing in true will return a _Promise_.
+Passing in a number will wait the given milliseconds and then return the number of records saved, or *-1* if there was timeout. Passing in a function will result in a callback and return *null*. Passing in true will return a _Promise_. The callback will get or the _Promise_ will resolve with the record count.
 
-## <constructor>.joqularLoad(asynch)
+## <constructor>.joqularLoad(waitOrAsynch)
 
-Note that _asynch_ is not optional because most databases will either be remote or do not themselves support synchronous load. Passing in a function will result in a callback and return _null_. Passing in true will return a _Promise_.
+Passing in a number will wait the given milliseconds and then return the number of records saved, or *-1* if there was timeout. Passing in a function will result in a callback and return *null*. Passing in true will return a _Promise_. The callback will get or the _Promise_ will resolve with the record count.
 
 ## JOQULAR.Duration Constructor
 
@@ -167,8 +165,4 @@ The constructor is built dynamically to create sub-class instances of the root c
 This class provides the ability to reason about time periods with unspecified starts and ends, e.g. -Infinity and Infinity. TimeSpan supports the set predicates _intersects_, _disjoint_, _coincident_ and the adjacency predicates _before_, _adjacentOrBefore_, _adjacentOrAfter_, _after_.
 
 _JOQULAR.TimeSpan(startingTime [, endingTime]) - Coerces _startingTime_ and _endingTime_ from _milliseconds_, _Date_, or _Time_ into a unified internal form. If _endingTime_ is not specified it will be set to _Infinity_. If _startingTime_ is _null_ or _undefined_ it will be set to _-Infinity_.
-
-
-
-
 
