@@ -167,4 +167,3 @@ __JOQULAR.TimeSpan(startingTime [, endingTime]) - Coerces startingTime and endin
 
 
 
-
