@@ -1,4 +1,4 @@
-This basic example is also available at /examples/basic.html in the deployment npm package.
+This basic example is also available at /examples/index.html in the deployment npm package.
 
 ````javascript
 <script src="../joqular.js" type="text/javascript"></script>
