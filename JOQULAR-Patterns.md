@@ -23,6 +23,8 @@ Whether or not a pattern key value is a literal to be compared or a predicate or
 
 # Example Patterns
 
+To see these patterns in operation use the file /examples/patterns.html.
+
 ````
 // everyone named Joe
 {name: 'Joe'} 
