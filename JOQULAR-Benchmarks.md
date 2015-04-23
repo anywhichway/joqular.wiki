@@ -26,7 +26,7 @@ A search value is randomly generated so the result set is usually around 100 rec
 
 # Results
 
-For some databases it is not possible to measure index speed independent of insert or even independent of disk save, only total persistence time can be measured. The times are in milliseconds. For data addition type metrics the value is for the entire sample set, e.g. 10,000 records are saved in 0.20 milliseconds by JOQULAR. For find, the number represents the time to find a set of records associated with a random number within the test sample.
+The times are in milliseconds. For some databases it is not possible to measure index speed independent of insert or even independent of disk save, only total persistence time can be measured. For data insert associated metrics the value is for the entire sample set, e.g. 10,000 records are saved in 675.92 milliseconds by JOQULAR. For find, the number represents the time to find a set of records associated with the search value from the test specification.
 
 JOQULAR has a 0.00 insertion time because it uses the JavaScript objects in memory and only saves on command.
 
