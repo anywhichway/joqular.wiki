@@ -3,7 +3,7 @@
 JOQULAR (JavaScript Object Query Language Representation)
 
 1. Serializable pattern and predicate based object matching for JavaScript.
-2. More built-in predicates than most other other data query mechanisms.
+2. More built-in predicates/operators than most other other data query mechanisms.
 3. Extensible with just one line of code per predicate/query operator.
 4. Just-in-time, fully indexed in-memory database, 2x to 10x faster than linear search, faster than IndexedDB for insert and search.
 5. Data and indexes represent the live state of JavaScript objects.
@@ -48,9 +48,9 @@ o1.pairs[0][0]=[7,8];
 Object.find({pairs:{contains:[1,2]}}) // returns [o2]
 ````
 
-Depending on the disbursement and ordering of data, querying this database can be 5x to 10x faster than linear searches. Because JOQULAR defers 75% of the indexing effort until the first query requiring the index, the up front cost of indexing is marginal, i.e. perhaps 2x slower than array insertion. It also turns out that the just-in-time indexing has a negligible impact of the first query. What is avoided and passed onto the user as time savings is lots of thrashing during object inserts and updates. Subsequent queries use a cached index until it is invalidated by an update or delete. See [benchmark page](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks) for details.
+Depending on the disbursement and ordering of data, querying this database can be 5x to 10x faster than linear searches. Because JOQULAR defers 75% of the indexing effort until the first query requiring the index, the up front cost of indexing is marginal. It also turns out that the just-in-time indexing has a negligible impact on the first query. What is avoided and passed onto the user as time savings is lots of thrashing during object inserts and updates. Subsequent queries use a cached index until it is invalidated by an update or delete. See [benchmark page](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks) and Internals for details.
 
-Adding instances of any class to the database is far easier than creating and maintaining your own indexing mechanism. It is done with one call that results in properties of the class, including potential method calls, to be indexed when future instances are created, e.g.
+Adding instances of any class to the database is far easier than creating and maintaining your own indexing mechanism or manually designing indexes for a database. It is done with one call that results in all properties of class instances, including potential method calls, to be indexed when future instances are created, e.g.
 
 ````
 MyClass = JOQULAR.createIndex(MyClass);
@@ -65,7 +65,7 @@ The basic code from which JOQULAR is derived is at the core of a multi-database 
 The intent is to keep the library modular, light weight and approachable. Hence:
 
 1. Standard Javascript syntax and semantics are leveraged and a specialized parser is not required. All expressions are represented as JSON with a few additional reserved words for keys, e.g. `gt`, `gte`, etc.
-2. Memory and storage are cheap, time is not. Index everything (save development time and user time) ... so long as it does not slow down inserts and queries.
+2. Memory and storage are cheap, time is not. Save save developer time and user time by indexing everything, so long as it does not slow down inserts and queries.
 2. The libraries have no external dependencies.
 3. Extending JOQULAR does not require knowledge of or access to the source code.
 
