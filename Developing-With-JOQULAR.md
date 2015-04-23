@@ -132,9 +132,11 @@ __name - REQUIRED if using Internet Explorer. The re-written constructor uses th
 
 ## <constructor>.joqularFind(joqularExpression [,asynch])
 
-Returns `true` if the instance matches the expression, otherwise `false`. Extremely fast, so using `async` is provided only for stylistic consistency.
+Returns an array of objects as instances of <constructor> that match the joqularExpression.
 
-## <constructor>.joqularIndex(joqularExpression [,asynch])
+## <constructor>.joqularIndex(object [,asynch])
+
+Adds the object to the index of <constructor>. The object must either satisfy _object instanceof <constructor>_ or have as its constructor Object, in which case, when it is retrieved from the index it will be done so as an instance of _<constructor>_.
 
 ## <constructor>.joqularSave(asynch)
 
