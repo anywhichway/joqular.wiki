@@ -1,6 +1,6 @@
 This basic example is also available at /examples/basic.html in the deployment npm package.
 
-````
+````javascript
 <script src="../joqular.js" type="text/javascript"></script>
 Open the developer tools in your browser to see this sample in action.
 <script>
