@@ -2,6 +2,7 @@ This basic example is also available at /examples/basic.html in the deployment n
 
 ````
 <script src="../joqular.js" type="text/javascript"></script>
+Open the developer tools in your browser to see this sample in action.
 <script>
 // define a base class, we could use Object, but this rightly scares some people!
 function Entity () { } 
@@ -23,30 +24,35 @@ function Person(name,age) {
 Person.prototype = new Entity();
 
 // create the index, make sure to re-assign the class
-Person = JOQULAR.createIndex(Person);
+Person = JOQULAR.createIndex(Person,true);
 
 // create a couple of people
 var p1 = new Person('Joe',24);
 var p2 = new Person('Mary',18);
 
 // match them
-console.log(p1.joqularMatch({age: 24})); // prints true
-console.log(p1.joqularMatch({age: {neq: 18}})); // prints true
-console.log(p1.joqularMatch({age: {eq: 18}})); // prints false
+console.log("Matched: " + JSON.stringify(p1.joqularMatch({age: 24}))); // prints  {name: "Joe", age: 24}
+console.log("Matched: " + JSON.stringify(p1.joqularMatch({age: {neq: 18}}))); //  {name: "Joe", age: 24}
+console.log("Matched: " + p1.joqularMatch({age: {eq: 18}})); // prints null
 
 // find them
-console.log(JSON.stringify(Person.joqularFind({age: 24})); // prints [{name: 'Joe', age: 24}]
-console.log(JSON.stringify(Person.joqularFind({age: {gt: 16}})); // prints [{name: 'Joe', age: 24},{name: 'Mary', age: 18}]
+console.log("Found: " + JSON.stringify(Person.joqularFind({age: 24}))); // prints [{name: 'Joe', age: 24}]
+console.log("Found: " + JSON.stringify(Person.joqularFind({age: {gt: 16}}))); // prints [{name: 'Joe', age: 24},{name: 'Mary', age: 18}]
 
 // save them, waiting 1 second for the operation to complete
-Person.joqularSave(1000);
-// clear the index from memory, but leave the data on disk
-Person.joqularClear(true);
-// you can't find them
-console.log(JSON.stringify(Person.joqularFind({name: 'Joe'})); // prints []
-// load them, waiting 1 second fro operation to complete
-Person.joqularLoad(1000);
-// say hello to Joe!
-console.log(JSON.stringify(Person.joqularFind({name: 'Joe'})); // prints [{name: 'Joe', age: 24}]
+Person.joqularSave().then(function(saved) {
+	console.log("Saved " + saved + " records");
+	// clear the index from memory, but leave the data on disk
+	Person.joqularClear(true);
+	// you can't find them
+	console.log("Found: " + JSON.stringify(Person.joqularFind({name: 'Joe'}))); // prints []
+	// load them, waiting 1 second fro operation to complete
+	Person.joqularLoad().then(function(loaded) {
+		console.log("Loaded " + loaded + " records");
+		// say hello to Joe!
+		console.log("Found: " + JSON.stringify(Person.joqularFind({name: 'Joe'}))); // prints [{name: 'Joe', age: 24}]
+	});
+});
+
 </script>
 ````
