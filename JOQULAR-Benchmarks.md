@@ -31,7 +31,7 @@ We are not experts with PouchDB, IndexedDB, or Forerunner. We welcome feedback o
 |           | Insert | Index  | Insert + Index | Save | Total Persist Time | Find     | Load |
 |------------|--------|--------|----------------|------|--------------------|----------|------|
 | **Linear**     |        |        |                |      |                    | 3.98     |      |
-| **JOQULAR**| 0.00   | 135.87 | 135.87         | 0.20 | 136.07             | 0.15     | 0.17 |
+| **JOQULAR**| 0.00   | 135.87 | 135.87         | 675.92 | 811.79             | 0.15     | 394.46 |
 | **Forerunner** | 138.57 |        | 138.57         | 3.75 | 142.32             | 0.33     | 0.03 |
 | **PouchDB**    |        |        |                |      | 3723.22            | 24578.74 |      |
 | **IndexedDB**  |        |        |                |      | 1825.34            | 4098.06  |      |
