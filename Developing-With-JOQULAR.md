@@ -1,6 +1,6 @@
 # Introduction
 
-___There are only a few functions you need to be familiar with to develop with JOQULAR:
+__There are only a few functions you need to be familiar with to develop with JOQULAR:
 
 1. It all starts with `JOQULAR.enhance`. The .`enhance` function enhances whatever JavaScript constructor you wish to be at the root of matchable and searchable classes. Most of the examples in this documentation assume it is `Object`, but you can make it anything you like. The `enhance` function will optionally enhance primitive object corollaries (Boolean, etc), Array, Set, and Date to support a normalized set of query predicates listed on the JOQULAR Expressions page. Finally, this call is used to configure data storage (currently only pseudo-blobs in IndexedDB).
 
