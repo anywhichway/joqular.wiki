@@ -1,5 +1,8 @@
+This basic example is also available at /examples/basic.html in the deployment npm package.
+
 ````
-<script src="joqular.js" type="text/javascript"></script>
+<script src="../joqular.js" type="text/javascript"></script>
+<script>
 // define a base class, we could use Object, but this rightly scares some people!
 function Entity () { } 
 
@@ -45,5 +48,5 @@ console.log(JSON.stringify(Person.joqularFind({name: 'Joe'})); // prints []
 Person.joqularLoad(1000);
 // say hello to Joe!
 console.log(JSON.stringify(Person.joqularFind({name: 'Joe'})); // prints [{name: 'Joe', age: 24}]
-
+</script>
 ````
