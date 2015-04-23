@@ -2,7 +2,7 @@
 
 __There are only a few functions you need to be familiar with to develop with JOQULAR:
 
-1. It all starts with `JOQULAR.enhance`. The .`enhance` function enhances whatever JavaScript constructor you wish to be at the root of matchable and searchable classes. Most of the examples in this documentation assume it is `Object`, but you can make it anything you like. The `enhance` function will optionally enhance primitive object corollaries (Boolean, etc), Array, Set, and Date to support a normalized set of query predicates listed on the JOQULAR Expressions page. Finally, this call is used to configure data storage (currently only pseudo-blobs in IndexedDB).
+1. It all starts with `JOQULAR.enhance`. The `enhance` function enhances whatever JavaScript constructor you wish to be at the root of matchable and searchable classes. Most of the examples in this documentation assume it is Object, but you can make it anything you like. The `enhance` function will optionally enhance primitive object corollaries (Boolean, etc), Array, Set, and Date to support a normalized set of query predicates listed on the JOQULAR Expressions page. Finally, this call is used to configure data storage (currently only pseudo-blobs in IndexedDB).
 
 2. Once you have called `JOQULAR.enhance` any newly created instances and sub-class instances will have available `.joqularMatch`.
 
@@ -18,7 +18,7 @@ JOQULAR provides a Three Way You Choose API. Almost all functions can return a v
 
 ##  JOQULAR.enhance(constructor,config)
 
-`.enhance` re-writes the passed in constructor and returns a new constructor. See the internals page for more details on this process.
+`.enhance` re-writes the passed in constructor and returns a new constructor. See the [Internals page](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals) for more details on this process.
 
 `config` has the following structure and keys:
 
@@ -64,7 +64,7 @@ __.stdev(ignoreEnds) - Similar to __.sum but returns the standard deviation.
 
 __.variance(ignoreEnds) - Similar to __.sum but returns the variance.
 
-__.intersects(value), __.disjoint(value), __.coincident(value) - Returnss true if the __value has the specified relationship to `this`. __value can be an Array or a Set.
+__.intersects(value), __.disjoint(value), __.coincident(value) - Returns true if the __value has the specified relationship to `this`. __value can be an Array or a Set.
 
 __.contains(value), __.includes(value), __.excludes(value) - Return true if the __value has the specified relationship to `this`. __.contains and __.includes return the same result, they are aliases. Object primitives are coerced down if necessary.
 
@@ -80,7 +80,7 @@ __.indexOf(value) - Returns the index of the value in the set.
 
 ### enhanceDate = true
 
-__enhanceDate extends the Date prototype with `lt`, `lte`, `eq`, `gte`, `gt'. Each of these can take a percision modifier and also allow comparison to TimeSpans (see TimeSpan documentation below). It also adds `before`, `beforeOrAdjacent`, `after`, `afterOrAdjacent`, `coincident`, `disjoint`, `intersects`.
+__enhanceDate extends the Date prototype with `lt`, `lte`, `eq`, `gte`, `gt`. Each of these can take a percision modifier and also allow comparison to TimeSpans (see TimeSpan documentation below). It also adds `before`, `beforeOrAdjacent`, `after`, `afterOrAdjacent`, `coincident`, `disjoint`, `intersects`.
 
 The precision modifiers are: Period can be: "Y" year, "M" month, "h" hour, "m" minute, "s" second, "ms" millisecond.
 
@@ -112,7 +112,7 @@ __type - Currently the only supported value is "IndexedDB" and it must be provid
 
 __format
 
-"psuedo-blob" - stores everything as two values in the underlying database, a map of unique ids to objects and the index, at the terminal nodes of which are stored arrays of keys. See the Internals page for more detail.
+"psuedo-blob" - stores everything as two values in the underlying database, a map of unique ids to objects and the index, at the terminal nodes of which are stored arrays of keys. See the [Internals](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals) page for more detail.
 
 "objects" (not yet implemented) - stores objects as separate entities in the underlying database and the index as a single entity. This may cause a performance penalty, but it also means the data can be queried using other means and other database services such as replication can be used.
 
@@ -163,7 +163,6 @@ The constructor is built dynamically to create sub-class instances of the root c
 This class provides the ability to reason about time periods with unspecified starts and ends, e.g. -Infinity and Infinity. TimeSpan supports the set predicates __.intersects, __.disjoint, __.coincident and the adjacency predicates __.before, __.adjacentOrBefore, __.adjacentOrAfter, __.after.
 
 __JOQULAR.TimeSpan(startingTime [, endingTime]) - Coerces startingTime and endingTime from milliseconds, Date, or Time into a unified internal form. If __endingTime is not specified it will be set to Infinity. If __startingTime is `null` or `undefined` it will be set to -Infinity.
-
 
 
 
