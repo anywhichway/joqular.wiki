@@ -21,6 +21,11 @@ Whether or not a pattern key value is a literal to be compared or a predicate or
 {name: function(value) { return value }}.joqularMatch({name: 'Bill'}); // true
 ````
 
+Predicates that take arguments in addition to the value being tested do so through the use of an array. Date tests are a great example, e.g. the below example testing for year equality returns **true**:
+
+````
+{aDate: new Date(2014,0,15,12,30,30,500)}.joqularMatch({aDate: {eq: [new Date(2014,1,26,12,30,30,500),"Y"]) }}); 
+````
 # Example Patterns
 
 To see these patterns in operation use the file /examples/patterns.html.
