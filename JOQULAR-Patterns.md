@@ -10,18 +10,18 @@ Most patterns can be serialized. Those that can't are ones that you pass functio
 
 The pattern matching language is identical for objects and indexed lookups, i.e. the same pattern matching expressions are used for `joqularMatch` and `joqularFind` even though one operates against indexes and the other operates against objects.
 
-Whether or not a pattern key value is a literal to be compared or a predicate or regular method to be called on an object being matched is based on the object being matched; hence, a pattern match can operate differently on objects that have literal values or predicate methods or regular methods. For example,
+Whether or not a pattern key value is a literal to be compared or a predicate or provider method to be called on an object being matched is based on the object being matched; hence, a pattern match can operate differently on objects that have literal values or predicate methods or provider methods. For example,
 
 ````
 {name: function(value) { if value==='Joe' }.predicate=true}.joqularMatch({name: 'Joe'}); // true
 {name: function(value) { if value==='Joe' }.predicate=true}.joqularMatch({name: 'Bill'}); // false
 {name: 'Joe'}.joqularMatch({name: 'Joe'}); // true
 {name: 'Joe'}.joqularMatch({name: 'Bill'}); // false
-{name: function(value) { return value }}.joqularMatch({name: 'Joe'}); // true
-{name: function(value) { return value }}.joqularMatch({name: 'Bill'}); // true
+{name: function(value) { return value }.provider=true}.joqularMatch({name: 'Joe'}); // true
+{name: function(value) { return value }.provider=true}.joqularMatch({name: 'Bill'}); // true
 ````
 
-Predicates that take arguments in addition to the value being tested do so through the use of an array. Date tests are a great example, e.g. the below example testing for year equality returns **true**:
+Predicates and providers that take multiple arguments do so through the use of an array. Date tests are a great example, e.g. the below example testing for year equality returns **true**:
 
 ````
 {aDate: new Date(2014,0,15,12,30,30,500)}.joqularMatch({aDate: {eq: [new Date(2014,1,26,12,30,30,500),"Y"]) }}); 
