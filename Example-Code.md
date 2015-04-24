@@ -4,7 +4,8 @@ This basic example is also available at /examples/index.html in the deployment n
 <script src="../joqular.js" type="text/javascript"></script>
 Open the developer tools in your browser to see this sample in action.
 <script>
-// define a base class, we could use Object, but this rightly scares some people!
+// define a base class, we could use Object, but this rightly scares some people! If you do that, then
+// data constructed with {} will no longer be an instance of an Object, so be VERY careful. 
 function Entity () { } 
 
 // enhance the base class, make sure to re-assign the class to the returned value
