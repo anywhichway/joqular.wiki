@@ -16,7 +16,7 @@ JOQULAR (JavaScript Object Query Language Representation)
 The following sections of documentation are provided:
 
 1. An Introduction, History, Design Philosophy, Compatibility and License on this page.
-2. An overview of [JOQULAR expressions](https://github.com/anywhichway/joqular/wiki/JOQULAR-Expressions)
+2. An overview of [JOQULAR Patterns](https://github.com/anywhichway/joqular/wiki/JOQULAR-Patterns)
 3. [How develop](https://github.com/anywhichway/joqular/wiki/Developing-With-JOQULAR) using joqularMatch, joqularFind, and their supporting functions like createIndex and joqularIndex.
 4. [Benchmarks](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks).
 5. A description of the [internals](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals).
