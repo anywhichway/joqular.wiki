@@ -1,10 +1,10 @@
-# Prototype Enhancement
+# Introduction
 
-# Constructor Re-Writes
+We start with an overview of **JOQULAR** _Database Indexing_, followed by a discussion of _Prototype Enhancement_, and close with commentary on _Constructor Re-Writes_.
 
 # Database Indexing
 
-Every object added to a JOQULAR database is fully indexed using a nested JavaScript object first by its constructor, then by its keys, then value types, then (except in the case of functions) values. The terminal value key stores a final object whose keys are the unique ids of the objects that are instances of the constructor with the referenced keys, value, and type, e.g.
+Every object added to a JOQULAR database is fully indexed using a nested JavaScript object first by its constructor, then by its keys, then value types, then (except in the case of functions) values. The terminal value key stores a final object whose keys are the unique ids of the objects that are instances of the constructor with the referenced keys, value, and type. Indexed functions also store the ids of the objects on which they can be invoked, e.g.
 
 ````
 function MyClass(config) {
@@ -38,3 +38,7 @@ if(typeof(object[key])==="function" && object[key].predicate) {
 }
 ...
 ````
+
+# Prototype Enhancement
+
+# Constructor Re-Writes
