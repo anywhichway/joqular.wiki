@@ -8,6 +8,8 @@ Patterns take the general format:
 
 Most patterns can be serialized. Those that can't are ones that you pass functions into, e.g. some, every, forall, exists, etc.
 
+Primitive values can be matches without an operator, e.g. _{name: 'Joe'}_. Attempts to match objects without an operator will fail.
+
 The pattern matching language is identical for objects and indexed lookups, i.e. the same pattern matching expressions are used for `joqularMatch` and `joqularFind` even though one operates against indexes and the other operates against objects.
 
 Whether or not a pattern key value is a literal to be compared or a predicate or provider method to be called on an object being matched is based on the object being matched; hence, a pattern match can operate differently on objects that have literal values or predicate methods or provider methods. For example,
@@ -31,7 +33,7 @@ To see these patterns in operation use the file /examples/patterns.html.
 
 ````
 // everyone named Joe
-{name: 'Joe'} 
+{name: 'Joe'} // Note: Only primitives can be matched without an operator.
 
 // everyone named Joe
 {name: {eq: 'Joe'}} 
