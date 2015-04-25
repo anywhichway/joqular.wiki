@@ -97,7 +97,6 @@ function authorized() { return this.volunteer }.predicate=true;
 | before     |         |        |        |        | x       | x       |      | x      |      | x        |
 | after      |         |        |        |        | x       | x       |      | x      |      | x        |
 | between    |         |        |        |        | x       | x       |      | x      |      | x        |
-| touches    |         |        |        |        | x       | x       |      | x      |      |          |
 | every      |         |        |        |        | x       | x       |      |        |      |          |
 | some       |         |        |        |        | x       | x       |      |        |      |          |
 
