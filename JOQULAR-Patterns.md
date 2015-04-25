@@ -1,3 +1,7 @@
+# Introduction
+
+We start this page with a general overview of **JOQULAR** patterns, followed by some examples, and then a complete list of **JOQULAR** predicates and special patterns.
+
 # General Format
 
 Patterns take the general format:
