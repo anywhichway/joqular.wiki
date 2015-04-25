@@ -8,7 +8,7 @@ Patterns take the general format:
 
 Most patterns can be serialized. Those that can't are ones that you pass functions into, e.g. some, every, forall, exists, etc.
 
-Primitive values or objects whose _.valueOf()_ function returns a primitive can be matched without an operator, e.g. _{name: 'Joe'}_. Attempts to match objects without an operator will fail. The JOQULAR classes Time and Duration both resolve to a value of type _number_. _TimeSpan_ resolves to a 2 element array, [startingTime, endingTime].
+Primitive values or objects whose _.valueOf()_ function returns a primitive can be matched without an operator, e.g. _{name: 'Joe'}_. Attempts to match objects without an operator will fail. The JOQULAR classes Time and Duration both resolve to a value of type _number_.
 
 The pattern matching language is identical for objects and indexed lookups, i.e. the same pattern matching expressions are used for `joqularMatch` and `joqularFind` even though one operates against indexes and the other operates against objects.
 
