@@ -19,7 +19,7 @@ If your predicate takes multiple arguments, then things get a little trickier:
 
 # Adding Providers
 
-If you want to compare a value in a query to the result of a function call you need to configure the function as a provider. It is does the same way as predicates, except providers can't take arguments:
+If you want to compare a value in a query to the result of a function call you need to configure the function as a provider. It is done the same way as predicates, except providers can't take arguments:
 
 ````javascript
 (MyClass.prototype.myProvider = function() { 
