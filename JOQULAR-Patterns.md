@@ -113,5 +113,5 @@ function authorized() { return this.volunteer }.predicate=true;
 | $       | x             |  Matches objects when `true' is returned by the function provided as the key value is invoked with the object as the argument,e.g. joqularFind({age: {$: 'isNaN'}}) has a pattern that is serializable, whereas joqularFind({age: isNaN}) does not. |
 | @       | Reserved      |  Reserved for future implementation of temporal logic. |
 | #       | Reserved      |  Reserved for future implementation of version logic. |
-| forall  | x             |  Matches all objects associated with parent key if function associated with forall key returns true for all objects. |
-| exists  | x             |  Matches all objects associated with parent key if function associated with exists key returns true for any object. |
+| forall  | x             |  Only applies to patterns submitted to _joqularFind_. Matches all objects associated with parent key if function associated with forall key returns true for all objects. |
+| exists  | x             |  Only applies to patterns submitted to _joqularFind_. Matches all objects associated with parent key if function associated with exists key returns true for any object. |
