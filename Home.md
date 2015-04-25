@@ -49,7 +49,7 @@ o1.pairs[0][0]=[7,8];
 Object.find({pairs:{contains:[1,2]}}) // returns [o2]
 ````
 
-Depending on the disbursement and ordering of data, querying this database can be 5x to 10x faster than linear searches. Because JOQULAR defers 75% of the indexing effort until the first query requiring the index, the up front cost of indexing is marginal. It also turns out that the just-in-time indexing has a negligible impact on the first query. What is avoided and passed onto the user as time savings is lots of thrashing during object inserts and updates. Subsequent queries use a cached index until it is invalidated by an update or delete. See [benchmark page](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks) and Internals for details.
+Depending on the disbursement and ordering of data, querying this database can be 5x to 10x faster than linear searches. Because JOQULAR defers 75% of the indexing effort until the first query requiring the index, the up front cost of indexing is marginal. It also turns out that the just-in-time indexing has a negligible impact on the first query. What is avoided and passed onto the user as time savings is lots of thrashing during object inserts and updates. Subsequent queries use a cached index until it is invalidated by an update or delete. See [benchmark page](https://github.com/anywhichway/joqular/wiki/JOQULAR-Performance) and Internals for details.
 
 Adding instances of any class to the database is far easier than creating and maintaining your own indexing mechanism or manually designing indexes for a database. It is done with one call that results in all properties of class instances, including potential method calls, to be indexed when future instances are created, e.g.
 
