@@ -72,11 +72,12 @@ The intent is to keep the library modular, light weight and approachable. Hence:
 
 # Compatibility
 
-Chrome v and greater
-
+JOQULAR will work in the latest versions of Chrome and node.js without pollyfills. Firefox and IE require polyfills for Object.Observe. IE requires a polyfill for Promise. And, despite the use of a Set polyfill, IE will not work with the Set functionality of JOQULAR, you will have to stick with Arrays.
 
 ## License
 
 The language expression, to the degree that it can be copyrighted (if at all), is provided under the Creative Commons License.
 
 The library code is provided under the GPL 3 License.
+
+Copyright (and left) 2015 AnyWhichWay, LLC and Simon Y. Blackwell
