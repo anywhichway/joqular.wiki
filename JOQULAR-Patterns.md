@@ -87,7 +87,7 @@ function authorized() { return this.volunteer }.predicate=true;
 | in         | x       | x      | x      | x      | x       | x       | x    | x      | x    | x        |
 | nin        | x       | x      | x      | x      | x       | x       | x    | x      | x    | x        |
 | match      |         |        | x      |        |         |         |      |        |      |          |
-| soundex    |         |        | x      |        |         |         |      |        |      |          |
+| echoes (soundex) |         |        | x      |        |         |         |      |        |      |          |
 | position   |         |        |        |        | x       | x       |      |        |      |          |
 | contains   |         |        |        |        | x (has) | x (has) |      | x      |      | x        |
 | excludes   |         |        |        |        | x       | x       |      | x      |      | x        |
