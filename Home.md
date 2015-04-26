@@ -103,7 +103,7 @@ The intent is to keep the library modular, light weight and approachable. Hence:
 2. The libraries have no external dependencies.
 3. Extending JOQULAR does not require knowledge of or access to the source code.
 
-# Compatibility
+## Compatibility
 
 JOQULAR will work in the latest versions of Chrome and node.js without pollyfills. Firefox and IE require polyfills for Object.Observe. IE requires a polyfill for Promise. And, despite the use of a Set polyfill, IE will not work with the Set functionality of JOQULAR, you will have to stick with Arrays.
 
