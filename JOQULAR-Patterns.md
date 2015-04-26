@@ -78,7 +78,7 @@ function authorized(value) { return value>=21; }.predicate=true;
 
 // anyone who is female and authorized based on the object, i.e. a volunteer 
 function authorized() { return this.volunteer }.predicate=true;
-{gender: 'female', {$$: authorized}}} 
+{gender: 'female', $$: authorized} 
 
 ````
 
