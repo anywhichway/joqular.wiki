@@ -1,6 +1,6 @@
 # Summary
 
-JOQULAR (JavaScript Object Query Language Representation)
+**JOQULAR** (JavaScript Object Query Language Representation)
 
 1. Serializable pattern and predicate based object matching for JavaScript.
 2. More built-in predicates/operators than most other other data query mechanisms, currently 31.
