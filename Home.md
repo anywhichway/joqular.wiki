@@ -22,7 +22,7 @@ The following sections of documentation are provided:
 5. [Extending JOQULAR](https://github.com/anywhichway/joqular/wiki/Extending-JOQULAR)
 5. [Benchmarks](https://github.com/anywhichway/joqular/wiki/JOQULAR-Benchmarks).
 6. A description of the [internals](https://github.com/anywhichway/joqular/wiki/JOQULAR-Internals).
-7. [Comparisons to other client side JavaScript databases](https://github.com/anywhichway/joqular/wiki/JOQULAR-vs-PouchDB-&-Others), although JOQULAR can also be used on the server in node.js.
+7. [Comparisons to other client side JavaScript databases](https://github.com/anywhichway/joqular/wiki/JOQULAR-vs-PouchDB-&-Others), although like most, JOQULAR can also be used on the server in node.js.
 
 # Introduction
 
