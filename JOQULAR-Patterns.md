@@ -72,9 +72,13 @@ To see these patterns in operation use the file /examples/patterns.html.
 // anyone named Joe or Jo
 {name: {soundex: 'Joe'}} 
 
-// anyone who is under 21 and a authorized, i.e. a volunteer 
+// anyone who is female and authorized based on the value, i.e. 21 or over 
+function authorized(value) { return value>=21; }.predicate=true;
+{gender: 'female', {age: {$: authorized}}} 
+
+// anyone who is female and authorized based on the object, i.e. a volunteer 
 function authorized() { return this.volunteer }.predicate=true;
-{age: {lt: 21}, {'/': authorized}}} 
+{gender: 'female', {$$: authorized}}} 
 
 ````
 
@@ -113,7 +117,8 @@ function authorized() { return this.volunteer }.predicate=true;
 | ..<childkeypath>      | x             |  Matches objects when the value from the key in the parent objects child provided as a value for `..<childkeypath>` matches the current value, e.g. {child1: {value: 1}, child2: {value: 1}}.joqularMatch({child1: {value: {'..child2': 'value'}}). <childkeypath> can contain sub-paths delimited by ".", e.g. {'../child1.address': 'zipcode'}.
 | /       | x             |  Matches objects when the value from the key in the root object provided as a value for `/` matches the current value, e.g. {value: 1, child: {value: 1}}.joqularMatch({child: {'/': 'value'}}). |
 | /<childkeypath>       | x             |  Matches objects when the value from the key in the root objects child provided as a value for `/<childkeypath>` matches the current value, e.g. {child1: {value: 1}, child2: {value: 1}}.joqularMatch({child1: {value: {'/child2': 'value'}}) <childkeypath> can contain sub-paths delimited by ".",e.g. {'/child1.address': 'zipcode'}.|
-| $       | x             |  Matches objects when `true' is returned by the function provided as the key value is invoked with the object as the argument,e.g. joqularFind({age: {$: 'isNaN'}}) has a pattern that is serializable, whereas joqularFind({age: isNaN}) does not. |
+| $       | x             |  Matches objects when `true' is returned by the function provided as the key value is invoked with the parent key index values as the argument,e.g. joqularFind({age: {$: isNaN}}). |
+| $$       | x             |  Matches objects when `true' is returned by the function provided as the key value is invoked with the objects associated with the parent key index as their 'this1` scope. |
 | @       | Reserved      |  Reserved for future implementation of temporal logic. |
 | #       | Reserved      |  Reserved for future implementation of version logic. |
 | forall  | x             |  Only applies to patterns submitted to _joqularFind_. Matches all objects associated with parent key if function associated with forall key returns true for all objects. |
