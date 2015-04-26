@@ -42,7 +42,6 @@ function authorized(value) { return value>=21; }.predicate=true;
 function authorized() { return this.volunteer }.predicate=true;
 {gender: 'female', $$: authorized}
 ````
-
 ## Documentation Approach
 
 The following sections of documentation are provided:
