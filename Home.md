@@ -35,6 +35,8 @@
 {gender: 'female', {exists: function(object) { return object.name==='Jo'; }}} 
 // anyone named Joe or Jo
 {name: {soundex: 'Joe'}} 
+// anyone with a name starting in Jo
+{name: {match: /Jo*/}}
 // anyone who is female and authorized based on the value, i.e. 21 or over 
 function authorized(value) { return value>=21; }.predicate=true;
 {gender: 'female', {age: {$: authorized}}} 
