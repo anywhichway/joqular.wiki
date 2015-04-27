@@ -1,6 +1,6 @@
 #Adding Predicates
 
-So you have a method on a class that returns true or false and you want to use it in **JOQULAR**? Easy! Just wrap you method as follows:
+So you have a method on a class that returns true or false and you want to use it in **JOQULAR**? Easy! Just wrap your method as follows:
 
 ````javascript
 (MyClass.prototype.myPredicate = function(valueToCheck) { 
