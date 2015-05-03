@@ -12,7 +12,7 @@
 8. Optional zero configuration indexing and persistence.
 9. 3-Way Single Function You Choose API ... callbacks, Promises, return values.
 
-# Example Patterns
+# Examples
 ```javascript
 // everyone named Joe
 {name: {eq: 'Joe'}} 
@@ -44,8 +44,18 @@ function authorized(value) { return value>=21; }.predicate=true;
 // anyone who is female and authorized based on the object, i.e. a volunteer 
 function authorized() { return this.volunteer }.predicate=true;
 {gender: 'female', $$: authorized}
-
+// general query
+select().from({p1: Person}).where(<any of the above patterns>);
+// all Person's ordered by zipcode, then name
 select().from({p1: Person}).orderBy({'p1.address.zipcode': 'asc', 'p1.name':'asc'});
+ // all combinations of people
+select().from({p1: Person,p2: Person}).where({p2: {neq: p1}});
+// first 10 Person's matching a query
+select().first(10).from({p1: Person}).where(<any of the above patterns>);
+// last 10 Person's matching a query
+select().last(10).from({p1: Person}).where(<any of the above patterns>);
+// random sample at 95% confidence +/- 3
+select().sample(.95,.03).from({p1: Person});
 ````
 ## Documentation
 
