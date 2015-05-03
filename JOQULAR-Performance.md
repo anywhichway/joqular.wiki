@@ -35,10 +35,10 @@ We are not experts with PouchDB, IndexedDB, or Forerunner. We welcome feedback o
 |           | Insert | Index  | Insert + Index | Save | Total Persist Time | Find     | Load |
 |------------|--------|--------|----------------|------|--------------------|----------|------|
 | **Linear**     |        |        |                |      |                    | 3.98     |      |
-| **JOQULAR**| 0.00   | 135.87 | 135.87         | 675.92 | 811.79             | 0.15     | 394.46 |
-| **Forerunner** | 138.57 |        | 138.57         | 3.75 | 142.32             | 0.33     | * |
-| **PouchDB**    |        |        |                |      | 3723.22            | 24578.74 |      |
-| **IndexedDB**  |        |        |                |      | 1825.34            | 4098.06  |      |
+| **JOQULAR**| 0.00   | 264.32 | 264.32.87         | 514.92 | 779.24             | 0.15     | 615.26 |
+| **Forerunner** | 129.11 |        | 129.11         | 3.75 | 132.86             | 0.33     | * |
+| **PouchDB**    |        |        |                |      | 3723.22            | 18826.74 |      |
+| **IndexedDB**  |        |        |                |      | 1825.34            | 194.06  |      |
 
 *Forerunner load time not tested because there is no way to flush its cache without reloading the page.
 
