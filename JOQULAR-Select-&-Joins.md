@@ -2,12 +2,12 @@
 
 # Introduction
 
-JOQULAR supports SQL like _SELECT_ operations including the use of _FIRST_, _LAST_, _WHERE_ and _ORDER BY_. JOQULAR also adds _SAMPLE_, which returns a random set of rows from the results. The entire JOQULAR pattern language is supported and objects can be joined on property values using the WHERE clause. If no joins are specified, a cross-product of all instances is returned. Results are represented as either:
+JOQULAR supports SQL like _SELECT_ operations including the use of _FIRST_, _LAST_, _WHERE_ and _ORDER BY_. JOQULAR also adds _SAMPLE_, which returns a random set of rows from the results. The entire JOQULAR pattern language is supported and objects can be joined on property values using the WHERE clause. If no joins are specified, a cross-product of all instances is found. Results are represented as either:
 
 1. An array of arrays of instances of the specified classes. Each sub-array is effectively a row, although these arrays are augmented with keys that refer to objects by their query aliases.
-2. An array of rows of POJOs where each row is an array just one element long containing a POJO that is defined by a property projection specified by the SELECT clause of the query.
+2. An array of arrays of POJOs where each row is an array just one element long containing a POJO that is defined by a property projection specified by the SELECT clause of the query.
 
-With a few exceptions queries can be turned into strings using JSON.stringify for transmission to a server or translation into a form consumable by another data query/storage mechanism, e.g. MongoDB, Google Cloud Datastore, CouchDB, etc.
+With a few exceptions, queries can be turned into strings using JSON.stringify for transmission to a server or translation into a form consumable by another data query/storage mechanism, e.g. MongoDB, Google Cloud Datastore, CouchDB, etc.
 
 For example, with the exception of leaving out the augmenting alias keys:
 
@@ -56,7 +56,7 @@ This is done for programmer convenience. When it comes time to iterate through r
 
 # JOQULAR.select(projection)
 
-Returns a _Select_ instance configured to use the provided _projection_. The _projection_ is a map of property references where each key is the desired property in the POJO and each value is an object keyed to a class alias (see _from_ function below) and containing a _._ delimited property reference to any depth supported by the class being queried. For example,
+Returns a _Select_ instance configured to use the provided _projection_. The _projection_ is a map of property references where each key is the desired property in the POJO and each value is an object keyed to a class alias (see _from_ function below) and containing a "_._" delimited property reference to any depth supported by the class being queried. For example,
 
 ````javascript
 // assume a Person with value {name:'Bill',address: {city: 'Seattle', state:'WA', zipcode: 98110}}
@@ -118,7 +118,7 @@ Note, using patterns with aliases that are not qualified by literal matches are 
 
 # Select.prototype.first(number)
 
-Configures a _Select_ instance to return the first _number_ rows ans returns the instance.
+Configures a _Select_ instance to return the first _number_ rows and returns the instance.
 
 # Select.prototype.last(number)
 
@@ -126,27 +126,43 @@ Configures a _Select_ instance to return the last _number_ rows and returns the 
 
 # Select.prototype.sample(sizeOrConfidenceLevel,randomizeOrMarginOfError,randomize)
 
-Sampling assumes a random distribution so it is conducted after before _orderBy_, _first_, and _last_, regardless of the order they were specified in creating the _Select_ instance. In terms underlying storage, JOQULAR stores object references in the order they are created. Hence, if you load data into JOQULAR in a pre-sorted order sampling may create skewed results. If you want to ensure a random distribution, then set _randomizeOrMarginOfError_ or _randomize_ to _true_. If this is done, underlying results will be sorted into a random order before sample selection. You can still return them in some ordered manner using _orderBy_.
+Sampling assumes a random distribution so it is conducted after before _orderBy_, _first_, and _last_, regardless of the sequence they were specified in creating the _Select_ instance. Internally, JOQULAR stores object references in the order they are created. Hence, if you load data into JOQULAR in a pre-sorted order sampling may create skewed results. If you want to ensure a random distribution, then set _randomizeOrMarginOfError_ or _randomize_ to _true_. If this is done, underlying results will be sorted into a random order before sample selection. You can still return them in some ordered manner using _orderBy_.
 
 If _sizeOrConfidenceLevel_ is >= 1 and _randomizeOrMarginOfError_ is _undefined_, _null_, _true_ or _false_ the results set will be a set of records randomly selected from the underlying results with maximum count of _sizeOrConfidenceLevel_. If _sizeOrConfidenceLevel_ is greater than the underlying row count, then all records are returned.
 
+````
+// returns 10 randomly selected Persons based on order they are retrieved
+JOQULAR.select().sample(10).from({p1: Person}).exec();
+````
+
 If _sizeOrConfidenceLevel_ is < 1 and > 0, i.e. a fraction, and _randomizeOrMarginOfError_ is _undefined_, _null_, _true_ or _false_ the results set will be a set of records randomly selected from the underlying results that represent a percentage of the underlying results, e.g. .10 gives 10% of the underlying results.
 
+````
+// return last a random 10% of records matched chosen after the retrieved records are randomized
+JOQULAR.select().sample(.10,true).from({p1: Person}).exec();
+````
+
 If _randomizeOrMarginOfError_ is a _number_, then _sizeOrConfidenceLevel_ is assumed to be a confidence level expressed as a decimal. The third argument now becomes the one to direct randomization prior to sample selection. Sufficient rows will be returned to meet the confidence level and margin of error, if they exist. Otherwise, all rows will be returned.
+
+````
+// return last a statistical sample of records that have a 95% probability of being representative +/- 3%
+// randomize results before choosing the sample
+JOQULAR.select().sample(.95,.03,true).from({p1: Person}).exec();
+````
 
 **Note:** There is limited error handling on this polymorphic function at this time, so **be careful with the arguments**.
 
 # Select.prototype.orderBy(ordering)
 
-Configures the underlying _Select_ instance to use the specified _ordering_ and returns the instance. The _ordering_ takes the form, ``{<aliased path>: <direction> [,<aliased path>: <direction>...]}``. _aliased_path_ is a _._ delimited path starting with an alias reference. _direction_ is either _asc_ or _desc_. If a projection is specified, the projection keys are not used. All sorting must be done on direct paths to matched objects.
+Configures the underlying _Select_ instance to use the specified _ordering_ and returns the instance. The _ordering_ takes the form, ``{<aliased path>: <direction> [,<aliased path>: <direction>...]}``. _aliased_path_ is a "_._" delimited path starting with an alias reference. _direction_ is either _asc_ or _desc_. If a projection is specified, the projection keys are not used. All sorting must be done on direct paths to matched objects.
 
 ````
 // valid
 JOQULAR.select().from({p1: Person}).orderBy({'p1.address.zipcode':'asc','p1.name':'asc'}).exec();
 // valid 
-JOQULAR.select({name:'p1.name'}).from({p1: Person}).orderBy({'p1.address.zipcode':'asc','p1.name':'asc'}).exec();
+JOQULAR.select({name: {p1: 'name'}}).from({p1: Person}).orderBy({'p1.address.zipcode':'asc','p1.name':'asc'}).exec();
 // not valid
-JOQULAR.select({name:'p1.name'}).from({p1: Person}).orderBy({'p1.address.zipcode':'asc','name':'asc'}).exec();
+JOQULAR.select({name: {p1: 'name'}}).from({p1: Person}).orderBy({'p1.address.zipcode':'asc','name':'asc'}).exec();
 ````
 
 # Select.prototype.exec(optionalBoolOrCallback)
