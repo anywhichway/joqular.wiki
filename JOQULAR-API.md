@@ -132,7 +132,7 @@ _name_ - **REQUIRED if using Internet Explorer**. The re-written constructor use
 
 ## <constructor>.joqularFind(joqularExpression [,waitOrAsynch])
 
-Returns an array of objects as instances of _<constructor>_ that match the _joqularExpression_. If _waitOrAsynch_ is a _number_ it will wait the given amount of time for running index operations to complete and then return synchronously. If  _waitOrAsynch_ is a _function_, it will be called when running indexing operations have complete and the search is complete. If  _waitOrAsynch_  is **true**, a _Promise_ will be returned that will resolve when current indexing operations and the search have completed. _.joqularFind_ is usually fast enough you don’t need to use the _asynch_ flag.
+Returns an array of objects as instances of _<constructor>_ that match the _joqularExpression_. If  _waitOrAsynch_ is a _function_, it will be called when running indexing operations have complete and the search is complete. If  _waitOrAsynch_  is **true**, a _Promise_ will be returned that will resolve when current indexing operations and the search have completed. _.joqularFind_ is usually fast enough you don’t need to use the _asynch_ flag.
 
 ## <constructor>.joqularIndex(object [,asynch])
 
