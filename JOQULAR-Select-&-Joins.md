@@ -2,7 +2,7 @@
 
 # Introduction
 
-JOQULAR supports SQL like __SELECT__ operations including the use of __FIRST__, __LAST__, __WHERE__ and __GROUP BY__. JOQULAR also adds __SAMPLE__, which returns a random set of records from the results. The entire JOQULAR pattern language is supported and objects can be joined on property values using the WHERE clause. If no joins are specified, a cross-product of all instances is returned. Results are represented as either:
+JOQULAR supports SQL like _SELECT_ operations including the use of _FIRST_, _LAST_, _WHERE_ and _ORDER BY_. JOQULAR also adds _SAMPLE_, which returns a random set of records from the results. The entire JOQULAR pattern language is supported and objects can be joined on property values using the WHERE clause. If no joins are specified, a cross-product of all instances is returned. Results are represented as either:
 
 1. An array of arrays of instances of the specified class. Each sub-array is effectively a row, although these arrays are augmented with keys that refer to objects by their query aliases.
 2. An array of rows of POJOs where each row is an array just one element long containing a POJO that is defined by a property projection specified by the SELECT clause of the query.
@@ -29,26 +29,44 @@ query.exec();
 JSON.stringify(query);
 // returns "{"select":{"from":{"p1":"Person"},"where":{"p1":{"name":"Joe"}}}}"
 
-JOQULAR.select().from({p1: Person, p2: Person}).where({p2: {gender: {neq: {p1: 'gender}}}}).exec();
+JOQULAR.select().from({p1: Person, p2: Person}).where({p2: {gender: {neq: {p1: 'gender'}}}}).exec();
 // returns [
             [{name:'Joe',age:24,gender:'male'},{name:'Jo',age:24,gender:'female'}],
             [{name:'Jo',age:24,gender:'female'},{name:'Joe',age:24,gender:'male'}]
            ]
 ````
 
+With the augmenting keys on the results, the last example would actually result in the below:
+
+````
+[
+    [0:{name:'Joe',age:24,gender:'male'},
+     1:{name:'Jo',age:24,gender:'female'},
+     p1:{name:'Joe',age:24,gender:'male'}, // except when stringified, this points to 0 above
+     p2:{name:'Jo',age:24,gender:'female'}],// except when stringified, this points to 1 above
+    [0:{name:'Jo',age:24,gender:'female'},
+     1:{name:'Joe',age:24,gender:'male'},
+     p1:{name:'Jo',age:24,gender:'female'},// except when stringified, this points to 0 above
+     p2:{name:'Joe',age:24,gender:'male'}]// except when stringified, this points to 1 above
+]
+````
+
+This is done for programmer convenience. When it comes time to iterate through result set rows, referring to instances by their alias instead of offset position can be quite useful.
+
+
 # JOQULAR.select(projection)
 
-Returns a _Select_ instance configured to use the provided __projection__. The __projection__ is an map of property references where each key is the desired property in the POJO and each value is an object keyed to a class alias (see __from__ function below) and containing a __.__ delimited property reference to any depth supported by the class being queried. For example,
+Returns a _Select_ instance configured to use the provided _projection_. The _projection_ is an map of property references where each key is the desired property in the POJO and each value is an object keyed to a class alias (see _from_ function below) and containing a _._ delimited property reference to any depth supported by the class being queried. For example,
 
 ````javascript
 // assume a Person with value {name:'Bill',address: {city: 'Seattle', state:'WA', zipcode: 98110}}
-JOQULAR.select({name: {p1: "name"}, zipcode: {p1: "address.zipcode"}}).from({p1: Person});
+JOQULAR.select({name: {p1: "name"}, zipcode: {p1: "address.zipcode"}}).from({p1: Person}).exec();
 // returns [[{name:'Bill',zipcode:98110}]]
 ````
 
 # Select.prototype.from(classAliases)
 
-Returns the _Select_ instance after configuring it to use the specified __classAliases__. The __classAliases__ take the form: {<anyvalidkey>: <constructor> [, <anyvalidkey>: <constructor>, ...]}, for example:
+Returns the _Select_ instance after configuring it to use the specified _classAliases_. The _classAliases_ take the form: {<anyvalidkey>: <constructor> [, <anyvalidkey>: <constructor>, ...]}, for example:
 
 ````javascript
 JOQULAR.select().from({p1: Person,e1: Employer});
@@ -60,14 +78,76 @@ The use of these class aliases is similar to the SQL keyword _AS_.
 SELECT * FROM Person AS p1, Employer AS e1
 ````
 
-Although, in JOQULAR **the use of aliases is required**, where as in SQL it is optional.
+Although, in JOQULAR **the use of aliases is required**, whereas in SQL it is optional.
 
 # Select.prototype.where(pattern)
 
-Returns the __Select__ instance after configuring it to use the provided __pattern__. The __pattern__ is any legal JOQULAR pattern with the exception that top level keys must refer to a class alias specified in the __.from__ call  or be the special keys 'eq' or 'neq'.
+Returns the _Select_ instance after configuring it to use the provided _pattern_. The _pattern_ is any legal JOQULAR pattern with the exception that top level keys must refer to a class alias specified in the _.from_ call  or be the special keys 'eq' or 'neq'.
 
 ````javascript
 JOQULAR.select().from({p1: Person}).where({p1: {name: 'Bill'}}); // legal
 JOQULAR.select().from({p1: Person}).where({name: 'Bill'}); // not legal
 
 ````
+
+The special top level keys _eq_ and _neq__ prevent objects from matching themselves, e.g.
+
+```
+JOQULAR.select().from({p1: Person, p2: Person}).where({p2: {neq: p1}}).exec()
+// returns [
+            [{name:'Joe',age:24,gender:'male'},{name:'Jo',age:24,gender:'female'}],
+            [{name:'Jo',age:24,gender:'female'},{name:'Joe',age:24,gender:'male'}]
+           ]
+JOQULAR.select().from({p1: Person, p2: Person}).exec()
+// returns [
+            [{name:'Joe',age:24,gender:'male'},{name:'Jo',age:24,gender:'female'}],
+            [{name:'Jo',age:24,gender:'female'},{name:'Joe',age:24,gender:'male'}],
+            [{name:'Joe',age:24,gender:'male'},{name:'Joe',age:24,gender:'male'}],
+            [{name:'Jo',age:24,gender:'female'},{name:'Jo',age:24,gender:'female'}]
+           ]
+
+```
+
+Joins are created by using an alias reference inside what would otherwise be a literal predicate test. The example below finds partners of the opposite gender for Bill:
+
+````
+JOQULAR.select().from({p1: Person, p2: Person}).where({p1: {name: 'Bill'}, p2: {gender: {neq: {p1: 'gender'}}}}).exec();
+````
+
+Note, using patterns with aliases that are not qualified by literal matches are computationally expensive since they cause the equivalent of a table scan. Also, try not to use _neq: null_.
+
+# Select.prototype.first(number)
+
+Configures a _Select_ instance to return the first _number_ rows ans returns the instance.
+
+# Select.prototype.last(number)
+
+Configures a _Select_ instance to return the last _number_ rows and returns the instance.
+
+# Select.prototype.sample(sizeOrConfidenceLevel,marginOfError)
+
+If _sizeOrConfidenceLevel_ is >= 1 and _marginOfError_ is _null_ or _undefined_ the results set will be a set of records randomly selected from the underlying results with maximum count of _sizeOrConfidenceLevel_. If _sizeOrConfidenceLevel_ is greater than the underlying row count, then all records are returned.
+
+If _sizeOrConfidenceLevel_ is < 1 and > 0, i.e. a fraction, and _marginOfError_ is _null_ or _undefined_ the results set will be a set of records randomly selected from the underlying results that represent a percentage of the underlying results, e.g. .10 gives 10% of the underlying results.
+
+If _marginOfError_ is not _undefined_ or _null, then _sizeOrConfidenceLevel_ is assumed to be a confidence level expressed as a decimal and sufficient rows will be returned to meet the confidence level and margin of error, if they exist. Otherwise, all rows will be returned.
+
+**Note:** There is limited error handling on this polymorphic function at this time, so **be careful with the arguments**.
+
+# Select.prototype.orderBy(ordering)
+
+Configures the underlying _Select_ instance to use the specified _ordering_ and returns the instance. The _ordering_ takes the form, _{<aliased path>: <direction> [,<aliased path>: <direction>...]}_. _aliased_path_ is a _._ delimited path starting with an alias reference. _direction_ is either _asc_ or _desc_. If a projection is specified, the projection keys are not used. All sorting must be done on direct paths to matched objects.
+
+````
+// valid
+JOQULAR.select().from({p1: Person}).orderBy({'p1.address.zipcode':'asc','p1.name':'asc'}).exec();
+// valid 
+JOQULAR.select({name:'p1.name'}).from({p1: Person}).orderBy({'p1.address.zipcode':'asc','p1.name':'asc'}).exec();
+// not valid
+JOQULAR.select({name:'p1.name'}).from({p1: Person}).orderBy({'p1.address.zipcode':'asc','name':'asc'}).exec();
+````
+
+# Select.prototype.exec()
+
+Executes the _Select_ and returns an Array of Arrays for the rows of the results. See introduction for a detailed description.
+
