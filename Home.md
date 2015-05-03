@@ -2,7 +2,7 @@
 
 **JOQULAR** (JavaScript Object Query Language Representation)
 
-1. Serializable pattern, predicate, and SQL like object matching for JavaScript.
+1. Serializable pattern, predicate, and SQL like object matching for JavaScript, **including joins**!.
 2. More built-in predicates/operators than most other other data query mechanisms, currently 33.
 3. Extensible with just one line of code per predicate/query operator.
 4. Just-in-time, fully indexed in-memory database, 2x to 10x faster than linear search, faster than IndexedDB and PouchDB for insert and search.
@@ -53,7 +53,7 @@ The following sections of documentation are provided:
 
 1. An Introduction, History, Design Philosophy, Compatibility and License on this page.
 2. An overview of [JOQULAR Patterns](https://github.com/anywhichway/joqular/wiki/JOQULAR-Patterns)
-3. [JOQULAR Select & Joins](https://github.com/anywhichway/joqular/wiki/JOQULAR-Select-Joins)
+3. [JOQULAR Select & Joins]https://github.com/anywhichway/joqular/wiki/JOQULAR-Select-&-Joins)
 4. [API and How Develop](https://github.com/anywhichway/joqular/wiki/JOQULAR-API) using joqularMatch, joqularFind, and their supporting functions like createIndex and joqularIndex.
 5. [Example Code](https://github.com/anywhichway/joqular/wiki/Example-Code)
 6. [Extending JOQULAR](https://github.com/anywhichway/joqular/wiki/Extending-JOQULAR)
