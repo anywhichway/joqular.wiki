@@ -66,7 +66,7 @@ JOQULAR.select({name: {p1: "name"}, zipcode: {p1: "address.zipcode"}}).from({p1:
 
 # Select.prototype.from(classAliases)
 
-Returns the _Select_ instance after configuring it to use the specified _classAliases_. The _classAliases_ take the form: {<anyvalidkey>: <constructor> [, <anyvalidkey>: <constructor>, ...]}, for example:
+Returns the _Select_ instance after configuring it to use the specified _classAliases_. The _classAliases_ take the form: ``{<anyvalidkey>: <constructor> [, <anyvalidkey>: <constructor>, ...]}``, for example:
 
 ````javascript
 JOQULAR.select().from({p1: Person,e1: Employer});
@@ -136,7 +136,7 @@ If _marginOfError_ is not _undefined_ or _null, then _sizeOrConfidenceLevel_ is 
 
 # Select.prototype.orderBy(ordering)
 
-Configures the underlying _Select_ instance to use the specified _ordering_ and returns the instance. The _ordering_ takes the form, _{<aliased path>: <direction> [,<aliased path>: <direction>...]}_. _aliased_path_ is a _._ delimited path starting with an alias reference. _direction_ is either _asc_ or _desc_. If a projection is specified, the projection keys are not used. All sorting must be done on direct paths to matched objects.
+Configures the underlying _Select_ instance to use the specified _ordering_ and returns the instance. The _ordering_ takes the form, ``{<aliased path>: <direction> [,<aliased path>: <direction>...]}``. _aliased_path_ is a _._ delimited path starting with an alias reference. _direction_ is either _asc_ or _desc_. If a projection is specified, the projection keys are not used. All sorting must be done on direct paths to matched objects.
 
 ````
 // valid
