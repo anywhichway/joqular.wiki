@@ -2,7 +2,7 @@
 
 # Introduction
 
-JOQULAR supports SQL like _SELECT_ operations including the use of _FIRST_, _LAST_, _WHERE_ and _ORDER BY_. JOQULAR also adds _SAMPLE_, which returns a random set of records from the results. The entire JOQULAR pattern language is supported and objects can be joined on property values using the WHERE clause. If no joins are specified, a cross-product of all instances is returned. Results are represented as either:
+JOQULAR supports SQL like _SELECT_ operations including the use of _FIRST_, _LAST_, _WHERE_ and _ORDER BY_. JOQULAR also adds _SAMPLE_, which returns a random set of rows from the results. The entire JOQULAR pattern language is supported and objects can be joined on property values using the WHERE clause. If no joins are specified, a cross-product of all instances is returned. Results are represented as either:
 
 1. An array of arrays of instances of the specified class. Each sub-array is effectively a row, although these arrays are augmented with keys that refer to objects by their query aliases.
 2. An array of rows of POJOs where each row is an array just one element long containing a POJO that is defined by a property projection specified by the SELECT clause of the query.
