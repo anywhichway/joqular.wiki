@@ -80,6 +80,8 @@ SELECT * FROM Person AS p1, Employer AS e1
 
 Although, in JOQULAR **the use of aliases is required**, whereas in SQL it is optional.
 
+When converted to JSON, the constructor reference are converted to the equivalent string names, so make sure you use named constructors and not anonymous ones.
+
 # Select.prototype.where(pattern)
 
 Returns the _Select_ instance after configuring it to use the provided _pattern_. The _pattern_ is any legal JOQULAR pattern with the exception that top level keys must refer to a class alias specified in the _.from_ call  or be the special keys _eq_ or _neq_.
@@ -173,4 +175,6 @@ See the Introduction to this page for a detailed description of the results.
 
 # Select.prototype.toJSON()
 
-See the _JSON.stringify_ example in the Introduction to this page.
+See the _JSON.stringify_ example in the Introduction to this page. 
+
+Currently, predicates that take functions as arguments, i.e. _$$_ and _$_, as well as the special values _Infinity_, _-Infinity_, _NaN_ do not convert to JSON. We have a TypedJSON class we will release as a plugin in the future to address this and other JSON serialization/transport issues.
