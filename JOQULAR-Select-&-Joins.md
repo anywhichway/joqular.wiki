@@ -124,13 +124,15 @@ Configures a _Select_ instance to return the first _number_ rows ans returns the
 
 Configures a _Select_ instance to return the last _number_ rows and returns the instance.
 
-# Select.prototype.sample(sizeOrConfidenceLevel,marginOfError)
+# Select.prototype.sample(sizeOrConfidenceLevel,randomizeOrMarginOfError,randomize)
 
-If _sizeOrConfidenceLevel_ is >= 1 and _marginOfError_ is _null_ or _undefined_ the results set will be a set of records randomly selected from the underlying results with maximum count of _sizeOrConfidenceLevel_. If _sizeOrConfidenceLevel_ is greater than the underlying row count, then all records are returned.
+Sampling assumes a random distribution so it is conducted after before _orderBy_, _first_, and _last_, regardless of the order they were specified in creating the _Select_ instance. In terms underlying storage, JOQULAR stores object references in the order they are created. Hence, if you load data into JOQULAR in a pre-sorted order sampling may create skewed results. If you want to ensure a random distribution, then set _randomizeOrMarginOfError_ or _randomize_ to _true_. If this is done, underlying results will be sorted into a random order before sample selection. You can still return them in some ordered manner using _orderBy_.
 
-If _sizeOrConfidenceLevel_ is < 1 and > 0, i.e. a fraction, and _marginOfError_ is _null_ or _undefined_ the results set will be a set of records randomly selected from the underlying results that represent a percentage of the underlying results, e.g. .10 gives 10% of the underlying results.
+If _sizeOrConfidenceLevel_ is >= 1 and _randomizeOrMarginOfError_ is _undefined_, _null_, _true_ or _false_ the results set will be a set of records randomly selected from the underlying results with maximum count of _sizeOrConfidenceLevel_. If _sizeOrConfidenceLevel_ is greater than the underlying row count, then all records are returned.
 
-If _marginOfError_ is not _undefined_ or _null, then _sizeOrConfidenceLevel_ is assumed to be a confidence level expressed as a decimal and sufficient rows will be returned to meet the confidence level and margin of error, if they exist. Otherwise, all rows will be returned.
+If _sizeOrConfidenceLevel_ is < 1 and > 0, i.e. a fraction, and _randomizeOrMarginOfError_ is _undefined_, _null_, _true_ or _false_ the results set will be a set of records randomly selected from the underlying results that represent a percentage of the underlying results, e.g. .10 gives 10% of the underlying results.
+
+If _randomizeOrMarginOfError_ is not _undefined_, _null_, _true_ or _false_, then _sizeOrConfidenceLevel_ is assumed to be a confidence level expressed as a decimal and _randomizeOrMarginOfError_ is assumed to be an allowable error expressed as a decimal. The third argument now becomes the one to direct radomization prior to sample selection. Sufficient rows will be returned to meet the confidence level and margin of error, if they exist. Otherwise, all rows will be returned.
 
 **Note:** There is limited error handling on this polymorphic function at this time, so **be careful with the arguments**.
 
