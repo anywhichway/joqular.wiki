@@ -151,7 +151,7 @@ JOQULAR.select({name:'p1.name'}).from({p1: Person}).orderBy({'p1.address.zipcode
 
 # Select.prototype.exec(optionalBoolOrCallback)
 
-Executes the _Select_ and returns an Array of Arrays for the rows of the results. The call is synchronous unless _optionalBoolOrCallback_ is provided. If _optionalBoolOrCallback_ is _true_, a _Promise_ is returned which will resolve to the results. If _optionalBoolOrCallback_ is a function, it will be called with the results as the second argument when the query completes.
+Executes the _Select_ and returns an Array of Arrays for the rows of the results. The call is synchronous unless _optionalBoolOrCallback_ is provided. If _optionalBoolOrCallback_ is _true_, a _Promise_ is returned which will resolve to the results. If _optionalBoolOrCallback_ is a function, it will be called with the results as the second argument when the query completes. Unlike _joqularFind_, _exec_ does not wait for currently running index efforts to complete. Just like _joqularFind_, _exec_ is sufficiently fast that asynchronous processing is not required at this time. The calling flexibility is provided to future proof the software for delays that will undoubtedly occur once a remote back-end is attached to JOQULAR.
 
 See the Introduction to this page for a detailed description of the results.
 
