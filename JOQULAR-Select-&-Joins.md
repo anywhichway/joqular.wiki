@@ -90,7 +90,7 @@ JOQULAR.select().from({p1: Person}).where({name: 'Bill'}); // not legal
 
 ````
 
-The special top level keys _eq_ and _neq__ prevent objects from matching themselves, e.g.
+The special top level keys _eq_ and _neq_ prevent objects from matching themselves, e.g.
 
 ```
 JOQULAR.select().from({p1: Person, p2: Person}).where({p2: {neq: p1}}).exec()
