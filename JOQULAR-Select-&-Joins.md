@@ -173,4 +173,4 @@ See the Introduction to this page for a detailed description of the results.
 
 # Select.prototype.toJSON()
 
-See the example in the Introduction to this page.
+See the _JSON.stringify_ example in the Introduction to this page.
