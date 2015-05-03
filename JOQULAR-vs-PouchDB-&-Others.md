@@ -2,7 +2,7 @@
 
 JOQULAR is first and foremost a language for expressing queries. That being said, since the libraries associated with the reference implementation provide database like services, it is worth comparing it to more complete JavaScript databases.
 
-JOQULAR is between 31K (Chrome) and 74K (others with shims) minified.
+JOQULAR is between 32K (Chrome) and 74K (others with shims) minified.
 
 # IndexedDB
 
