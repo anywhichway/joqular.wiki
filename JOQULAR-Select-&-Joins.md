@@ -19,7 +19,7 @@ JOQULAR.select().from({p1: Person}).exec();
 // returns [[{name:'Joe',age:24,gender:'male'}],[{name:'Jo',age:24,gender:'male'}]]
 // with the objects being actual instances of Person
 
-JOQULAR.select({p1:['name']}).from({p1: Person}).exec();
+JOQULAR.select({name: {p1: 'name'}}}).from({p1: Person}).exec();
 // returns [[{name:'Joe'}],[{name:'Jo'}]]
 // with the objects being POJOs rather than Persons
 
@@ -60,7 +60,7 @@ Returns a _Select_ instance configured to use the provided _projection_. The _pr
 
 ````javascript
 // assume a Person with value {name:'Bill',address: {city: 'Seattle', state:'WA', zipcode: 98110}}
-JOQULAR.select({name: {p1: "name"}, zipcode: {p1: "address.zipcode"}}).from({p1: Person}).exec();
+JOQULAR.select({name: {p1: 'name'}, zipcode: {p1: 'address.zipcode'}}).from({p1: Person}).exec();
 // returns [[{name:'Bill',zipcode:98110}]]
 ````
 
