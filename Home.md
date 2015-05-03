@@ -3,7 +3,7 @@
 **JOQULAR** (JavaScript Object Query Language Representation)
 
 1. Serializable pattern and SQL like object matching for JavaScript, **including joins**!.
-2. More built-in predicates/operators than most other other data query mechanisms, currently 33.
+2. More built-in predicates/operators than most other other data query mechanisms, currently 34.
 3. Extensible with just one line of code per predicate/query operator. Puts the intelligence in your data, not the database engine.
 4. Just-in-time, fully indexed in-memory database, 2x to 10x faster than linear search, faster than IndexedDB and PouchDB for insert and search.
 5. Data and indexes represent the live state of JavaScript objects.
