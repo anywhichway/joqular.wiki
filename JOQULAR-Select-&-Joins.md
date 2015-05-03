@@ -132,7 +132,7 @@ If _sizeOrConfidenceLevel_ is >= 1 and _randomizeOrMarginOfError_ is _undefined_
 
 If _sizeOrConfidenceLevel_ is < 1 and > 0, i.e. a fraction, and _randomizeOrMarginOfError_ is _undefined_, _null_, _true_ or _false_ the results set will be a set of records randomly selected from the underlying results that represent a percentage of the underlying results, e.g. .10 gives 10% of the underlying results.
 
-If _randomizeOrMarginOfError_ is not _undefined_, _null_, _true_ or _false_, then _sizeOrConfidenceLevel_ is assumed to be a confidence level expressed as a decimal and _randomizeOrMarginOfError_ is assumed to be an allowable error expressed as a decimal. The third argument now becomes the one to direct radomization prior to sample selection. Sufficient rows will be returned to meet the confidence level and margin of error, if they exist. Otherwise, all rows will be returned.
+If _randomizeOrMarginOfError_ is a _number_, then _sizeOrConfidenceLevel_ is assumed to be a confidence level expressed as a decimal. The third argument now becomes the one to direct randomization prior to sample selection. Sufficient rows will be returned to meet the confidence level and margin of error, if they exist. Otherwise, all rows will be returned.
 
 **Note:** There is limited error handling on this polymorphic function at this time, so **be careful with the arguments**.
 
