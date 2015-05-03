@@ -56,7 +56,7 @@ This is done for programmer convenience. When it comes time to iterate through r
 
 # JOQULAR.select(projection)
 
-Returns a _Select_ instance configured to use the provided _projection_. The _projection_ is an map of property references where each key is the desired property in the POJO and each value is an object keyed to a class alias (see _from_ function below) and containing a _._ delimited property reference to any depth supported by the class being queried. For example,
+Returns a _Select_ instance configured to use the provided _projection_. The _projection_ is a map of property references where each key is the desired property in the POJO and each value is an object keyed to a class alias (see _from_ function below) and containing a _._ delimited property reference to any depth supported by the class being queried. For example,
 
 ````javascript
 // assume a Person with value {name:'Bill',address: {city: 'Seattle', state:'WA', zipcode: 98110}}
