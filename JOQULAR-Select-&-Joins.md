@@ -149,7 +149,9 @@ JOQULAR.select({name:'p1.name'}).from({p1: Person}).orderBy({'p1.address.zipcode
 JOQULAR.select({name:'p1.name'}).from({p1: Person}).orderBy({'p1.address.zipcode':'asc','name':'asc'}).exec();
 ````
 
-# Select.prototype.exec()
+# Select.prototype.exec(optionalBoolOrCallback)
 
-Executes the _Select_ and returns an Array of Arrays for the rows of the results. See introduction for a detailed description.
+Executes the _Select_ and returns an Array of Arrays for the rows of the results. The call is synchronous unless _optionalBoolOrCallback_ is provided. If _optionalBoolOrCallback_ is _true_, a _Promise_ is returned which will resolve to the results. If _optionalBoolOrCallback_ is a function, it will be called with the results as the second argument when the query completes.
+
+See the Introduction to this page for a detailed description of the results.
 
