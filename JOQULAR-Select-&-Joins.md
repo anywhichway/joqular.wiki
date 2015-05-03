@@ -171,3 +171,6 @@ Executes the _Select_ and returns an Array of Arrays for the rows of the results
 
 See the Introduction to this page for a detailed description of the results.
 
+# Select.prototype.toJSON()
+
+See the example in the Introduction to this page.
