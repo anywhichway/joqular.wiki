@@ -82,7 +82,7 @@ Although, in JOQULAR **the use of aliases is required**, whereas in SQL it is op
 
 # Select.prototype.where(pattern)
 
-Returns the _Select_ instance after configuring it to use the provided _pattern_. The _pattern_ is any legal JOQULAR pattern with the exception that top level keys must refer to a class alias specified in the _.from_ call  or be the special keys 'eq' or 'neq'.
+Returns the _Select_ instance after configuring it to use the provided _pattern_. The _pattern_ is any legal JOQULAR pattern with the exception that top level keys must refer to a class alias specified in the _.from_ call  or be the special keys _eq_ or _neq_.
 
 ````javascript
 JOQULAR.select().from({p1: Person}).where({p1: {name: 'Bill'}}); // legal
