@@ -128,19 +128,19 @@ Configures a _Select_ instance to return the last _number_ rows and returns the 
 
 # Select.prototype.sample(sizeOrConfidenceLevel,randomizeOrMarginOfError,randomize)
 
-Sampling assumes a random distribution so it is conducted after before _orderBy_, _first_, and _last_, regardless of the sequence they were specified in creating the _Select_ instance. Internally, JOQULAR stores object references in the order they are created. Hence, if you load data into JOQULAR in a pre-sorted order sampling may create skewed results. If you want to ensure a random distribution, then set _randomizeOrMarginOfError_ or _randomize_ to _true_. If this is done, underlying results will be sorted into a random order before sample selection. You can still return them in some ordered manner using _orderBy_.
+Sampling assumes a random distribution, so it is conducted after before _orderBy_, _first_, and _last_, regardless of the sequence they were specified in creating the _Select_ instance. Internally, JOQULAR stores object references in the order they are created. Hence, if you load data into JOQULAR in a pre-sorted order sampling may create skewed results. If you want to ensure a random distribution, then set _randomizeOrMarginOfError_ or _randomize_ to _true_. If this is done, underlying results will be sorted into a random order before sample selection. You can still return them in some ordered manner using _orderBy_.
 
 If _sizeOrConfidenceLevel_ is >= 1 and _randomizeOrMarginOfError_ is _undefined_, _null_, _true_ or _false_ the results set will be a set of records randomly selected from the underlying results with maximum count of _sizeOrConfidenceLevel_. If _sizeOrConfidenceLevel_ is greater than the underlying row count, then all records are returned.
 
 ````
-// returns 10 randomly selected Persons based on order they are retrieved
+// returns 10 randomly selected Persons based on the order they are retrieved
 JOQULAR.select().sample(10).from({p1: Person}).exec();
 ````
 
 If _sizeOrConfidenceLevel_ is < 1 and > 0, i.e. a fraction, and _randomizeOrMarginOfError_ is _undefined_, _null_, _true_ or _false_ the results set will be a set of records randomly selected from the underlying results that represent a percentage of the underlying results, e.g. .10 gives 10% of the underlying results.
 
 ````
-// return last a random 10% of records matched chosen after the retrieved records are randomized
+// return last a random 10% of records matched which are chosen after the retrieved records are randomized
 JOQULAR.select().sample(.10,true).from({p1: Person}).exec();
 ````
 
@@ -152,7 +152,7 @@ If _randomizeOrMarginOfError_ is a _number_, then _sizeOrConfidenceLevel_ is ass
 JOQULAR.select().sample(.95,.03,true).from({p1: Person}).exec();
 ````
 
-**Note:** There is limited error handling on this polymorphic function at this time, so **be careful with the arguments**.
+**Note:** There is no argument type error handling on this polymorphic function at this time, so **be careful with the arguments**.
 
 # Select.prototype.orderBy(ordering)
 
