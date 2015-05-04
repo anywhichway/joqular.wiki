@@ -1,5 +1,3 @@
-# THIS PAGE IS FOR FUNCTIONALITY TO BE RELEASED MAY 5TH
-
 # Introduction
 
 JOQULAR supports SQL like _SELECT_ operations including the use of _FIRST_, _LAST_, _WHERE_ and _ORDER BY_. JOQULAR also adds _SAMPLE_, which returns a random set of rows from the results. The entire JOQULAR pattern language is supported and objects can be joined on property values using the WHERE clause. If no joins are specified, a cross-product of all instances found is returned. Results are represented as either:
