@@ -110,6 +110,13 @@ function authorized() { return this.volunteer }.predicate=true;
 | between    |         |        |        |        | x       | x       |      | x      |      | x        |
 | every      |         |        |        |        | x       | x       |      |        |      |          |
 | some       |         |        |        |        | x       | x       |      |        |      |          |
+| count       |         |        |        |        | x       | x       |      |        |      |          |
+| sum       |         |        |        |        | x       |        |      |        |      |          |
+| avg |         |        |        |        | x       |        |      |        |      |          |
+| min |         |        |        |        | x       |        |      |        |      |          |
+| max |         |        |        |        | x       |        |      |        |      |          |
+| stdev |         |        |        |        | x       |        |      |        |      |          |
+| variance |         |        |        |        | x       |        |      |        |      |          |
 
 # Special Pattern Operators
 
