@@ -11,6 +11,10 @@
 7. Optional zero configuration indexing and persistence.
 8. 3-Way Single Function You Choose API ... callbacks, Promises, return values.
 
+## Coming In June
+
+9. Enhanced persistence with SQL like Insert, Update, and Delete
+
 # Examples
 ```javascript
 // everyone named Joe
