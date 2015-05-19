@@ -14,6 +14,7 @@
 ## Coming In June
 
 9. Enhanced persistence with SQL like Insert, Update, and Delete
+10. Language syntax changes, all functions will need to be preceded by $ sign. This is consistent with other providers approaches and also gives our query compiler optimization hints. We apologize for the lack of backward compatibility this will introduce.
 
 # Examples
 ```javascript
