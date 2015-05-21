@@ -62,6 +62,16 @@ JOQULAR.select({name: {p1: 'name'}, zipcode: {p1: 'address.zipcode'}}).from({p1:
 // returns [[{name:'Bill',zipcode:98110}]]
 ````
 
+## Coming Soon!
+
+Projection keys can optionally be qualified by a format specificiation. By default, JOQULAR uses AnyWhichWay's [stringformatter](https://github.com/anywhichway/stringformatter). This can be changed by simply setting JOQULAR.format to another formatting function that has the argument signature: (_formatspecification_,_value_). For example,
+
+````javascript
+// assume a Person with value {name:'Bill',birthdate:'Thu May 21 1993 06:00:09 GMT-0700 (Pacific Daylight Time)'}
+JOQULAR.select({name: {p1: 'name'}, birthdate: {p1: 'birthdate', format:'MMMM Do, YYYY'}}).from({p1: Person}).exec();
+// returns [[{name:'Bill',birthdate:'May 21st, 1993'}]]
+````
+
 # Select.prototype.from(classAliases)
 
 Returns the _Select_ instance after configuring it to use the specified _classAliases_. The _classAliases_ take the form: ``{<anyvalidkey>: <constructor> [, <anyvalidkey>: <constructor>, ...]}``, for example:
