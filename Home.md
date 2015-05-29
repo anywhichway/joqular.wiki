@@ -127,6 +127,8 @@ The intent is to keep the library modular, light weight and approachable. Hence:
 
 JOQULAR will work in the latest versions of Chrome and node.js without pollyfills. Firefox and IE require polyfills for Object.Observe. IE requires a polyfill for Promise. And, despite the use of a Set polyfill, IE will not work with the Set functionality of JOQULAR, you will have to stick with Arrays.
 
+Users have found success using: https://github.com/MaxArt2501/object-observe/blob/master/dist/object-observe.js for Object.observe.
+
 ## License
 
 The language expression, to the degree that it can be copyrighted (if at all), is provided under the Creative Commons License.
