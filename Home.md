@@ -11,9 +11,9 @@
 7. Optional zero configuration indexing and persistence.
 8. 3-Way Single Function You Choose API ... callbacks, Promises, return values.
 
-## Coming In June
+## Coming In July
 
-9. Enhanced persistence with SQL like Insert, Update, and Delete
+9. Enhanced persistence with SQL like Insert, Update, and Delete for both client and server
 10. Language syntax changes, all functions will need to be preceded by $ sign. This is consistent with other providers approaches and also gives our query compiler optimization hints. We apologize for the lack of backward compatibility this will introduce.
 
 # Examples
