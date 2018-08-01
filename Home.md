@@ -1,5 +1,7 @@
 # Summary
 
+**NOTE: In 2017 JOQULAR as a code base was replaced by https://github.com/anywhichway/reasondb. JOQULAR will not be just a query specification.
+
 **NOTE: This Wiki is for Version 1 of JOQULAR. An ALPHA of Version 2 of JOQULAR was released on January 10th, 2016. It is available at this branch https://github.com/anywhichway/joqular/tree/v2. It is recommended you not start using Version 1 for anything other than exploratory investigation and you may simply be better off with the ALPHA. See the README: https://github.com/anywhichway/joqular/blob/v2/README.md.**
 
 
